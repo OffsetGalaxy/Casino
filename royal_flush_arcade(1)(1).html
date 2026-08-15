@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260814-05-a1b2e7b","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Flush Arcade — Virtual Points</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/7c520c0d71d7a06d.element_sdk.js" integrity="sha512-ZRhMhUorW8pmwd91OvkYXfNJMO7l1l3Dt8LinTPHSEXBz3TUAFKfKOO3bQE/KGcQJm6I4Ho+kKNLS9QZB8wyew=="></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .app-wrap { height: 100%; overflow: auto; }
+    .card-shine { background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, transparent 50%); }
+    .poker-table { background: radial-gradient(ellipse at center, #1a6b3c 0%, #0d4a28 70%, #082e19 100%); }
+     @keyframes dealCard { from { transform: translateY(-40px)  rotate(-5deg); opacity: 0; } to { transform: translateY(0) rotate(0);  opacity: 1; } }
+    .deal-anim { animation: dealCard 0.4s ease-out forwards; }
+    @keyframes chipBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .chip-bounce { animation: chipBounce 1.5s ease-in-out infinite; }
+     .playing-card { width: 60px; height: 84px; border-radius: 6px;  display: flex; align-items: center; justify-content: center; font-size:  1.1rem; font-weight: 700; background: #fff; box-shadow: 0 2px 8px  rgba(0,0,0,0.3); position: relative; }
+    .card-back { background: linear-gradient(135deg, #1a1a5e, #8b0000); border: 2px solid #ffd700; }
+    .card-back::after { content: ''; color: rgba(255,215,0,0.3); font-size: 2rem; }
+    .btn-gold { background: linear-gradient(135deg, #ffd700, #b8860b); color: #1a0a00; font-weight: 700; }
+    .btn-gold:hover { background: linear-gradient(135deg, #ffe44d, #daa520); }
+    .nav-active { border-bottom: 3px solid #ffd700; color: #ffd700; }
+    .mines-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+     .mine-tile { width: 60px; height: 60px; border-radius: 8px; border:  2px solid rgba(255,215,0,0.3); cursor: pointer; font-size: 1.5rem;  font-weight: bold; display: flex; align-items: center; justify-content:  center; transition: all 0.2s; }
+    .mine-tile:hover:not(:disabled) { transform: scale(1.05); border-color: #ffd700; }
+    .mine-tile:disabled { cursor: default; }
+    .mine-safe { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .mine-hidden { background: linear-gradient(135deg, #3b82f6, #1e40af); color: #fff; }
+    .mine-mine { background: linear-gradient(135deg, #ef4444, #991b1b); color: #fff; }
+    .mine-tile:disabled.mine-safe { box-shadow: 0 0 12px rgba(16, 185, 129, 0.6); }
+    .mine-tile:disabled.mine-mine { box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/0e8d3a91e1c6f495.data_sdk.js" type="text/javascript" integrity="sha512-c00oDoGjsMgluCLLEyVl3suwEkgjOGGplVFbsilUoBg4aMKNmsL3mwsc9r0dPn95qiSZyjBousQXgROkAW7p/w=="></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrap bg-[#0a0a1a] text-gray-100" style="font-family: 'DM Sans', sans-serif;"><!-- Login Screen -->
+   
+    <div id="site-password-screen" class="flex items-center justify-center h-full">
+      <div class="bg-[#12122a] border border-yellow-700/50 rounded-2xl p-8 w-96 shadow-2xl">
+        <h1 class="text-3xl font-black text-yellow-400 text-center mb-3" style="font-family:'Playfair Display',serif;">ROYAL FLUSH ARCADE</h1>
+        <p class="text-gray-400 text-center text-sm mb-6">Enter the password to continue.</p>
+        <input type="password" id="site-password" placeholder="Password"
+          class="w-full bg-black/40 text-yellow-300 border border-yellow-700/50 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-yellow-500"
+          onkeydown="if(event.key==='Enter') unlockSite()">
+        <div id="site-password-error" class="text-red-400 text-sm text-center min-h-[20px] mt-2"></div>
+        <button onclick="unlockSite()" class="w-full btn-gold px-6 py-3 rounded-lg font-bold text-lg mt-2">ENTER</button>
+      </div>
+    </div>
+
+    <div id="login-screen" class="hidden flex items-center justify-center h-full">
+    <div class="bg-[#12122a] border border-yellow-700/50 rounded-2xl p-8 w-96 shadow-2xl">
+      <h1 id="site-title" class="text-3xl font-black text-yellow-400  text-center mb-6" style="font-family: 'Playfair Display', serif;"> ROYAL FLUSH ARCADE</h1>
+     <div class="space-y-4">
+      <div>
+        <label class="text-yellow-300/80 text-sm block mb-2">Player  Name</label> <input type="text" id="login-name"  placeholder="Enter your name" class="w-full bg-black/40 text-yellow-300  border border-yellow-700/50 rounded-lg px-4 py-2 text-sm  focus:outline-none focus:border-yellow-500" maxlength="20">
+      </div>
+      <div>
+        <label class="text-yellow-300/80 text-sm block mb-2">PIN (4  digits)</label> <input type="password" id="login-pin"  placeholder="Enter 4-digit PIN" class="w-full bg-black/40  text-yellow-300 border border-yellow-700/50 rounded-lg px-4 py-2 text-sm  focus:outline-none focus:border-yellow-500" maxlength="4"  inputmode="numeric">
+      </div>
+      <div  id="login-error" class="text-red-400 text-sm text-center  min-h-[20px]"></div><button onclick="loginPlayer()"  class="w-full btn-gold px-6 py-3 rounded-lg font-bold text-lg">ENTER  CASINO</button>
+     </div>
+    </div>
+   </div><!-- Main Casino Screen -->
+   <div id="casino-screen" class="hidden h-full">
+<div class="text-center text-xs text-yellow-200/60 px-4 py-2 border-b border-yellow-900/30">
+  Virtual points only • No deposits, withdrawals, or real-money gambling
+</div>
+<!-- Header -->
+    <header class="bg-[#12122a] border-b border-yellow-900/40 px-4 py-3 flex items-center justify-between">
+     <h1 id="site-title" class="text-2xl font-black text-yellow-400" style="font-family: 'Playfair Display', serif;"> ROYAL FLUSH ARCADE</h1>
+     <div class="flex items-center gap-2 relative">
+      <button id="account-button" onclick="toggleAccountPanel()" class="text-yellow-400 hover:text-yellow-300 text-sm font-semibold px-3 py-1.5 border border-yellow-600/50 rounded hover:border-yellow-500 transition">Sign In</button>
+      <div id="account-panel" class="hidden absolute right-0 top-11 z-50 bg-[#12122a] border border-yellow-700/50 rounded-xl p-4 w-72 shadow-2xl">
+        <div class="space-y-3">
+          <div>
+            <label class="text-yellow-300/80 text-sm block mb-1">Player Name</label>
+            <input type="text" id="account-name" maxlength="20" placeholder="Enter your name" class="w-full bg-black/40 text-yellow-300 border border-yellow-700/50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-500">
+          </div>
+          <div>
+            <label class="text-yellow-300/80 text-sm block mb-1">PIN (4 digits)</label>
+            <input type="password" id="account-pin" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit PIN" class="w-full bg-black/40 text-yellow-300 border border-yellow-700/50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-500">
+          </div>
+          <div id="account-error" class="text-red-400 text-xs text-center min-h-[16px]"></div>
+          <button onclick="signInFromPanel()" class="w-full btn-gold px-4 py-2 rounded-lg font-bold text-sm">SIGN IN</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="bg-yellow-900/30 border border-yellow-700/50  rounded-full px-4 py-1.5 flex items-center gap-2"><span  class="text-yellow-400 text-sm font-bold"></span> <span id="player-name" class="text-yellow-300 font-bold text-sm">Player</span>
+       </div>
+        <div class="bg-yellow-900/30 border border-yellow-700/50  rounded-full px-4 py-1.5 flex items-center gap-2"><span  class="text-yellow-400 text-sm font-bold"></span> <span id="balance" class="text-yellow-300 font-bold text-sm">$1,000</span>
+        </div>
+      </div>
+    </div>
+    </header><!-- Nav -->
+     <nav class="bg-[#12122a]/80 flex gap-1 px-4 border-b  border-gray-800 overflow-x-auto"><button  onclick="showPage('home')" id="nav-home" class="px-4 py-3 text-sm  font-semibold text-gray-400 hover:text-yellow-400 transition  nav-active">Home</button> <button  onclick="showPage('poker')" id="nav-poker" class="px-4 py-3 text-sm  font-semibold text-gray-400 hover:text-yellow-400 transition">  Poker</button> <button onclick="showPage('slots')"  id="nav-slots" class="px-4 py-3 text-sm font-semibold text-gray-400  hover:text-yellow-400 transition"> Slots</button> <button onclick="showPage('blackjack')" id="nav-blackjack" class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition">  Blackjack</button> <button onclick="showPage('mines')"  id="nav-mines" class="px-4 py-3 text-sm font-semibold text-gray-400  hover:text-yellow-400 transition">  Mines</button> <button onclick="showPage('roulette')"  id="nav-roulette" class="px-4 py-3 text-sm font-semibold text-gray-400  hover:text-yellow-400 transition">  Roulette</button> <button onclick="showPage('lucky')"  id="nav-lucky" class="px-4 py-3 text-sm font-semibold text-gray-400  hover:text-yellow-400 transition"> Lucky</button>
+    </nav><!-- Home Page -->
+    <div id="page-home" class="p-6 overflow-auto relative" style="height: calc(100% - 120px);"><div class="fixed bottom-2 left-3 text-gray-500/50 text-xs font-semibold pointer-events-none select-none">Hayden</div>
+     <div class="text-center py-4">
+       <p id="welcome-text" class="text-gray-400 text-lg  mb-4">Welcome to the table. Choose your game and test your  luck.</p>
+      <div class="flex justify-center  mb-4"><button onclick="showLuckMenu()" class="bg-gradient-to-r  from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600  text-white px-6 py-2 rounded-lg font-bold text-sm"> Luck Upgrades ($2500)</button>
+      </div>
+       <div id="luck-menu" class="hidden max-w-md mx-auto  bg-gradient-to-b from-[#2a1a0a] to-[#1f0d00] rounded-xl p-4 border  border-yellow-700/50 mb-4 text-left">
+       <h3 class="text-yellow-400 font-bold text-lg text-center mb-3">Luck Upgrades</h3>
+        <p class="text-yellow-300/80 text-sm mb-1">Current Level:  <span class="font-bold text-yellow-300"  id="luck-level-display">0</span></p>
+       <p  class="text-yellow-300/80 text-xs mb-3">+50% luck per upgrade on all  games!</p><button onclick="buyLuckUpgrade()" class="w-full  bg-yellow-700 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg  font-bold text-sm mb-2">Buy Upgrade ($2500)</button> <button  onclick="hideLuckMenu()" class="w-full bg-gray-700 hover:bg-gray-600  text-white px-4 py-2 rounded-lg font-bold  text-sm">Close</button>
+       <div id="luck-message" class="text-center text-xs mt-2 min-h-[16px]" style="color: #fcd34d;"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto"><!-- Poker Card -->
+        <div onclick="showPage('poker')" class="cursor-pointer group  bg-gradient-to-br from-[#1a2a1a] to-[#0d1f0d] border border-green-900/50  rounded-xl p-6 hover:border-yellow-600/60 transition-all  hover:scale-105">
+        <div class="text-4xl mb-3">
+         
+        </div>
+        <h3 class="text-xl font-bold text-green-300 group-hover:text-yellow-300 transition">Texas Hold'em Poker</h3>
+        <p class="text-gray-500 text-sm mt-2">Play 5-card poker against the dealer</p>
+       </div><!-- Slots Card -->
+        <div onclick="showPage('slots')" class="cursor-pointer group  bg-gradient-to-br from-[#2a1a2a] to-[#1f0d1f] border  border-purple-900/50 rounded-xl p-6 hover:border-yellow-600/60  transition-all hover:scale-105">
+        <div class="text-4xl mb-3">
+         
+        </div>
+        <h3 class="text-xl font-bold text-purple-300 group-hover:text-yellow-300 transition">Slot Machine</h3>
+        <p class="text-gray-500 text-sm mt-2">Spin to win big jackpots</p>
+       </div><!-- Blackjack Card -->
+       <div onclick="showPage('blackjack')"  class="cursor-pointer group bg-gradient-to-br from-[#1a1a2a]  to-[#0d0d1f] border border-blue-900/50 rounded-xl p-6  hover:border-yellow-600/60 transition-all hover:scale-105">
+        <div class="text-4xl mb-3">
+         
+        </div>
+        <h3 class="text-xl font-bold text-blue-300 group-hover:text-yellow-300 transition">Blackjack</h3>
+        <p class="text-gray-500 text-sm mt-2">Beat the dealer to 21</p>
+       </div><!-- Roulette Card -->
+        <div onclick="showPage('roulette')" class="cursor-pointer group  bg-gradient-to-br from-[#2a0a0a] to-[#1f0000] border border-red-900/50  rounded-xl p-6 hover:border-yellow-600/60 transition-all  hover:scale-105">
+        <div class="text-4xl mb-3">
+         
+        </div>
+        <h3 class="text-xl font-bold text-red-300 group-hover:text-yellow-300 transition">Roulette</h3>
+        <p class="text-gray-500 text-sm mt-2">Spin the wheel and win big</p>
+       </div>
+        <div onclick="showPage('mines')" class="cursor-pointer group  bg-gradient-to-br from-[#1a2a1a] to-[#0d1f0d] border border-green-900/50  rounded-xl p-6 hover:border-yellow-600/60 transition-all  hover:scale-105">
+        <div class="text-4xl mb-3">
+         
+        </div>
+        <h3 class="text-xl font-bold text-green-300 group-hover:text-yellow-300 transition">Mines</h3>
+        <p class="text-gray-500 text-sm mt-2">Avoid bombs and cash out</p>
+       </div>
+        <div onclick="showPage('lucky')" class="cursor-pointer group  bg-gradient-to-br from-[#2a1a0a] to-[#1f0d00] border  border-orange-900/50 rounded-xl p-6 hover:border-yellow-600/60  transition-all hover:scale-105">
+        <div class="text-4xl mb-3">
+         
+        </div>
+        <h3 class="text-xl font-bold text-orange-300 group-hover:text-yellow-300 transition">Lucky Wheel</h3>
+        <p class="text-gray-500 text-sm mt-2">Spin for random payouts</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Mines Page -->
+    <div id="page-mines" class="p-4 hidden">
+      <div class="max-w-lg mx-auto bg-gradient-to-b from-[#1a2a1a]  to-[#0d1f0d] rounded-2xl p-6 border border-green-900/40">
+      <h2 class="text-center text-yellow-400 font-bold text-xl mb-4" style="font-family:'Playfair Display',serif;"> Mines</h2>
+      <div class="space-y-3 mb-4">
+       <div><label class="text-green-300/80 text-sm block mb-1">Bet Amount</label>
+         <div class="flex gap-2"><select id="mines-bet"  class="flex-1 bg-black/40 text-yellow-300 border border-green-700/50  rounded px-3 py-2 text-sm"> <option  value="25">$25</option> <option value="50"  selected>$50</option> <option  value="100">$100</option> <option  value="custom">Custom</option> <option value="allin">All  In</option> </select> <input type="number"  id="custom-mines-bet" min="1" placeholder="Amt" class="hidden  bg-black/40 text-yellow-300 border border-green-700/50 rounded px-3 py-2  text-sm w-24">
+        </div>
+       </div>
+        <div><label class="text-green-300/80 text-sm block  mb-1">Number of Bombs (1-24)</label> <input type="number"  id="mines-difficulty" min="1" max="24" value="5" class="w-full  bg-black/40 text-yellow-300 border border-green-700/50 rounded px-3 py-2  text-sm">
+       </div>
+      </div>
+       <div id="mines-bet-area" class="flex gap-2 justify-center  mb-4"><button onclick="startMines()" id="mines-start-btn"  class="btn-gold px-6 py-2 rounded-lg font-bold">START</button>
+      </div>
+      <div id="mines-grid" class="mines-grid mb-4"></div>
+      <div class="text-center text-sm text-green-300/80 mb-3">
+        <p>Safe: <span id="safe-count" class="text-green-400  font-bold">0</span> | Mines Hit: <span id="mine-count"  class="text-red-400 font-bold">0</span></p>
+      </div>
+       <p id="mines-result" class="text-center text-yellow-300  font-bold min-h-[24px] mb-3"></p><button  onclick="cashOutMines()" id="mines-cashout-btn" class="hidden w-full  bg-yellow-700 hover:bg-yellow-600 text-white px-5 py-3 rounded-lg  font-bold">CASH OUT</button>
+     </div>
+    </div><!-- Poker Page -->
+    <div id="page-poker" class="p-4 hidden">
+     <div class="max-w-3xl mx-auto">
+      <div class="poker-table rounded-2xl p-6 border-4 border-yellow-900/40 shadow-2xl min-h-[400px] flex flex-col">
+        <div class="text-center mb-4"><span  class="text-green-200/60 text-xs uppercase tracking-widest">Texas  Hold'em</span>
+       </div><!-- AI Players -->
+       <div id="ai-players" class="flex justify-around mb-4 px-2"></div><!-- Dealer -->
+       <div class="text-center mb-4">
+        <p class="text-green-200/80 text-sm mb-2 font-semibold">Dealer</p>
+        <div id="dealer-cards" class="flex justify-center gap-2 min-h-[84px]"></div>
+       </div><!-- Community -->
+       <div class="text-center my-4">
+        <p class="text-green-200/60 text-xs mb-2">Community Cards</p>
+        <div id="community-cards" class="flex justify-center gap-2 min-h-[84px]"></div>
+       </div><!-- Pot -->
+        <div class="text-center my-2"><span id="pot-display"  class="bg-black/30 text-yellow-300 font-bold px-4 py-1 rounded-full  text-sm">Pot: $0</span>
+       </div><!-- Player -->
+       <div class="text-center mt-4">
+        <p class="text-green-200/80 text-sm mb-2 font-semibold">Your Hand</p>
+        <div id="player-cards" class="flex justify-center gap-2 min-h-[84px]"></div>
+        <p id="hand-result" class="text-yellow-300 font-bold mt-3 min-h-[24px]"></p>
+       </div><!-- Controls -->
+       <div id="poker-controls" class="flex justify-center gap-3 mt-4 flex-wrap">
+         <div id="bet-controls" class="flex items-center  gap-3"><label class="text-green-200/80  text-sm">Bet:</label> <select id="poker-bet"  class="bg-black/40 text-yellow-300 border border-green-700/50 rounded  px-3 py-1.5 text-sm"> <option value="25">$25</option>  <option value="50" selected>$50</option> <option  value="100">$100</option> <option  value="250">$250</option> <option  value="custom">Custom</option> <option value="allin">All  In</option> </select> <input type="number"  id="custom-poker-bet" min="1" placeholder="Amount" class="hidden  bg-black/40 text-yellow-300 border border-green-700/50 rounded px-3  py-1.5 text-sm w-24"> <button onclick="startPoker()"  class="btn-gold px-5 py-2 rounded-lg text-sm">Deal</button>
+        </div>
+         <div id="action-controls" class="hidden flex items-center  gap-2 flex-wrap justify-center"><button onclick="pokerCall()"  class="bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded-lg  text-sm font-semibold">Call</button>
+         <div  class="flex items-center gap-2"><input type="number"  id="raise-amount" min="1" placeholder="Raise" class="bg-black/40  text-yellow-300 border border-yellow-700/50 rounded px-3 py-2 text-sm  w-24"> <button onclick="pokerRaise()" class="bg-yellow-700  hover:bg-yellow-600 text-white px-4 py-2 rounded-lg text-sm  font-semibold">Raise</button>
+          </div><button onclick="pokerFold()" class="bg-red-800  hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm  font-semibold">Fold</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Slots Page -->
+    <div id="page-slots" class="p-4 hidden">
+      <div class="max-w-md mx-auto bg-gradient-to-b from-[#2a1040]  to-[#1a0a2a] rounded-2xl p-6 border border-purple-800/40">
+      <h2 class="text-center text-yellow-400 font-bold text-xl mb-4" style="font-family:'Playfair Display',serif;"> Lucky Spins</h2>
+      <div class="bg-black/50 rounded-xl p-6 flex justify-center gap-4 mb-5">
+       <div id="slot1" class="text-5xl bg-gray-900 rounded-lg w-20 h-20 flex items-center justify-center">
+        
+       </div>
+       <div id="slot2" class="text-5xl bg-gray-900 rounded-lg w-20 h-20 flex items-center justify-center">
+        
+       </div>
+       <div id="slot3" class="text-5xl bg-gray-900 rounded-lg w-20 h-20 flex items-center justify-center">
+        
+       </div>
+      </div>
+      <p id="slot-result" class="text-center text-sm min-h-[20px] text-gray-400 mb-3"></p>
+      <div class="bg-black/30 rounded p-3 text-purple-300/80 text-xs mb-4">
+       <p class="font-bold mb-2">Payouts:</p>
+       <p> - 10x bet</p>
+       <p> - 50x bet</p>
+       <p>3 Match - 5x bet</p>
+       <p>2 Match - 2x bet</p>
+      </div>
+       <div class="flex justify-center gap-3"><select  id="slot-bet" class="bg-black/40 text-yellow-300 border  border-purple-700/50 rounded px-3 py-2 text-sm"> <option  value="10">$10</option> <option value="25"  selected>$25</option> <option  value="50">$50</option> <option  value="custom">Custom</option> <option value="allin">All  In</option> </select> <input type="number"  id="custom-slot-bet" min="1" placeholder="Amount" class="hidden  bg-black/40 text-yellow-300 border border-purple-700/50 rounded px-3  py-2 text-sm w-24"> <button onclick="spinSlots()" id="spin-btn"  class="btn-gold px-6 py-2 rounded-lg font-bold">SPIN</button>
+      </div>
+     </div>
+    </div><!-- Blackjack Page -->
+    <div id="page-blackjack" class="p-4 hidden">
+     <div class="max-w-lg mx-auto bg-gradient-to-b from-[#0d1a2e] to-[#0a1020] rounded-2xl p-6 border border-blue-900/40">
+      <h2 class="text-center text-yellow-400 font-bold text-xl mb-4" style="font-family:'Playfair Display',serif;"> Blackjack</h2>
+      <div class="text-center mb-3">
+       <p class="text-blue-300/70 text-sm">Dealer</p>
+       <div id="bj-dealer" class="flex justify-center gap-2 min-h-[84px] my-2"></div>
+       <p id="bj-dealer-score" class="text-gray-400 text-sm"></p>
+      </div>
+      <hr class="border-blue-900/30 my-3">
+      <div class="text-center mb-3">
+       <p class="text-blue-300/70 text-sm">Your Hand</p>
+       <div id="bj-player" class="flex justify-center gap-2 min-h-[84px] my-2"></div>
+       <p id="bj-player-score" class="text-blue-200 font-bold text-sm"></p>
+      </div>
+      <p id="bj-result" class="text-center text-yellow-300 font-bold min-h-[24px] mb-3"></p>
+       <div id="bj-bet-area" class="flex justify-center  gap-3"><select id="bj-bet" class="bg-black/40 text-yellow-300  border border-blue-700/50 rounded px-3 py-2 text-sm"> <option  value="25">$25</option> <option value="50"  selected>$50</option> <option  value="100">$100</option> <option  value="custom">Custom</option> <option value="allin">All  In</option> </select> <input type="number"  id="custom-bj-bet" min="1" placeholder="Amount" class="hidden  bg-black/40 text-yellow-300 border border-blue-700/50 rounded px-3 py-2  text-sm w-24"> <button onclick="startBlackjack()" class="btn-gold  px-5 py-2 rounded-lg text-sm font-bold">Deal</button>
+      </div>
+       <div id="bj-actions" class="hidden flex justify-center gap-3  mt-3"><button onclick="bjHit()" class="bg-green-700  hover:bg-green-600 text-white px-5 py-2 rounded-lg text-sm  font-semibold">Hit</button> <button onclick="bjStand()"  class="bg-red-800 hover:bg-red-700 text-white px-5 py-2 rounded-lg  text-sm font-semibold">Stand</button>
+      </div>
+     </div>
+    </div><!-- Roulette Page -->
+    <div id="page-roulette" class="p-4 hidden">
+     <div class="max-w-2xl mx-auto bg-gradient-to-b from-[#2a0a0a] to-[#1f0000] rounded-2xl p-6 border border-red-900/40">
+      <h2 class="text-center text-yellow-400 font-bold text-xl mb-6" style="font-family:'Playfair Display',serif;"> Roulette Wheel</h2>
+      <div class="flex flex-col lg:flex-row gap-6">
+       <!-- Wheel -->
+       <div class="flex-1 flex items-center justify-center relative">
+        <div class="absolute text-red-500 text-3xl" style="top:50%;left:0;transform:translateY(-50%)">
+         ▼
+        </div>
+         <div class="relative w-64 h-64 rounded-full border-4  border-yellow-600 shadow-2xl" id="roulette-wheel"  style="background:conic-gradient(red 0deg 18deg,black 18deg  36deg,red 36deg 54deg,black 54deg 72deg,red 72deg 90deg,black 90deg  108deg,red 108deg 126deg,black 126deg 144deg,red 144deg 162deg,black  162deg 180deg,red 180deg 198deg,black 198deg 216deg,red 216deg  234deg,black 234deg 252deg,red 252deg 270deg,black 270deg 288deg,red  288deg 306deg,black 306deg 324deg,red 324deg 342deg,black 342deg  360deg)">
+        </div>
+        <div  id="wheel-result" class="absolute text-center bg-black/70 rounded-full  w-20 h-20 flex items-center justify-center border-2 border-yellow-400"  style="z-index:10">
+         <p class="text-yellow-300 font-bold text-4xl">?</p>
+        </div>
+       </div><!-- Controls -->
+       <div class="flex-1 flex flex-col justify-between">
+        <div>
+         <h3 class="text-red-300 font-bold text-lg mb-4">Bet Settings</h3>
+         <div class="space-y-3">
+          <div>
+           <label class="text-red-300/80 text-sm block mb-1">Bet Amount</label>
+           <div class="flex gap-2">
+             <select id="roulette-bet" class="flex-1 bg-black/40  text-yellow-300 border border-red-700/50 rounded px-3 py-2 text-sm">  <option value="25">$25</option> <option value="50"  selected>$50</option> <option  value="100">$100</option> <option  value="250">$250</option> <option  value="custom">Custom</option> <option value="allin">All  In</option> </select> <input type="number"  id="custom-roulette-bet" min="1" placeholder="Amt" class="hidden  bg-black/40 text-yellow-300 border border-red-700/50 rounded px-3 py-2  text-sm w-20">
+           </div>
+          </div>
+          <div>
+            <label class="text-red-300/80 text-sm block mb-1">Bet  Type</label> <select id="roulette-bet-type" class="w-full  bg-black/40 text-yellow-300 border border-red-700/50 rounded px-3 py-2  text-sm"> <option value="red">Red (2:1)</option>  <option value="black">Black (2:1)</option> <option  value="even">Even (2:1)</option> <option value="odd">Odd  (2:1)</option> <option value="number">Single Number  (36:1)</option> </select>
+          </div>
+          <div id="number-input-group" class="hidden">
+            <label class="text-red-300/80 text-sm block mb-1">Choose  Number (0-36)</label> <input type="number"  id="roulette-number" min="0" max="36" class="w-full bg-black/40  text-yellow-300 border border-red-700/50 rounded px-3 py-2 text-sm">
+          </div>
+         </div>
+        </div>
+        <div>
+          <p id="roulette-result" class="text-yellow-300 font-bold  min-h-[24px] mb-4 text-center"></p><button  onclick="spinRoulette()" id="roulette-spin-btn" class="w-full btn-gold  px-5 py-3 rounded-lg font-bold text-lg">SPIN!</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Lucky Wheel Page -->
+    <div id="page-lucky" class="p-4 hidden">
+      <div class="max-w-2xl mx-auto bg-gradient-to-b from-[#2a1a0a]  to-[#1f0d00] rounded-2xl p-6 border border-orange-900/40">
+      <h2 class="text-center text-yellow-400 font-bold text-xl mb-6" style="font-family:'Playfair Display',serif;"> Lucky Wheel</h2>
+      <div class="flex flex-col lg:flex-row gap-6">
+       <!-- Wheel -->
+       <div class="flex-1 flex items-center justify-center relative">
+        <div class="absolute text-orange-500 text-3xl" style="top:50%;left:0;transform:translateY(-50%)">
+         ▼
+        </div>
+         <div class="relative w-64 h-64 rounded-full border-4  border-yellow-600 shadow-2xl" id="lucky-wheel" style="background:conic-gradient(#ff6b35  0deg 36deg,#004e89 36deg 72deg,#1a7f1a 72deg 108deg,#ff6b35 108deg  144deg,#004e89 144deg 180deg,#1a7f1a 180deg 216deg,#ff6b35 216deg  252deg,#004e89 252deg 288deg,#1a7f1a 288deg 324deg,#ff6b35 324deg  360deg)">
+        </div>
+        <div  id="lucky-wheel-result" class="absolute text-center bg-black/70  rounded-full w-24 h-24 flex items-center justify-center border-2  border-yellow-400 flex-col" style="z-index:10">
+         <p class="text-yellow-300 font-bold text-2xl">?</p>
+        </div>
+       </div><!-- Controls -->
+       <div class="flex-1 flex flex-col justify-between">
+        <div>
+         <h3 class="text-orange-300 font-bold text-lg mb-4">Spin Settings</h3>
+         <div class="space-y-3">
+          <div class="bg-black/30 rounded p-3 text-orange-300/80 text-xs">
+           <p class="font-bold mb-2">Payouts:</p>
+           <p>$1 - 50% chance</p>
+           <p>$2 - 25% chance</p>
+           <p>$5 - 15% chance</p>
+           <p>$10 - 7% chance</p>
+           <p>$20 - 2% chance</p>
+           <p>$100 - 1% chance (JACKPOT!)</p>
+          </div>
+         </div>
+        </div>
+        <div>
+          <p id="lucky-result" class="text-yellow-300 font-bold  min-h-[24px] mb-4 text-center"></p><button  onclick="spinLucky()" id="lucky-spin-btn" class="w-full btn-gold px-5  py-3 rounded-lg font-bold text-lg">SPIN!</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// State
+let balance = 1000;
+let currentPlayer = null;
+let allPlayers = JSON.parse(localStorage.getItem("royalFlushPlayers") || "{}");
+let playerLuck = 0; // Luck modifier: 0 = normal, 1 = 50% better, 2 = 100% better, etc.
+const suits = ['','','',''];
+const ranks = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+
+
+async function updateBalance(amount) {
+  balance += amount;
+  if (balance < 0) balance = 0;
+  document.getElementById('balance').textContent = '$' + balance.toLocaleString();
+  if (currentPlayer) {
+    allPlayers[currentPlayer] = balance;
+    localStorage.setItem("royalFlushPlayers", JSON.stringify(allPlayers));
+  }
+}
+
+function createDeck() {
+  let deck = [];
+  for (let s of suits) for (let r of ranks) deck.push({ rank: r, suit: s });
+  for (let i = deck.length - 1; i > 0; i--) { let j = Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
+  return deck;
+}
+
+function cardHTML(card, hidden=false) {
+  if (hidden) return '<div class="playing-card card-back deal-anim"></div>';
+  const red = card.suit === '' || card.suit === '';
+  return `<div class="playing-card deal-anim" style="color:${red?'#dc2626':'#1a1a1a'}"><span>${card.rank}${card.suit}</span></div>`;
+}
+
+function cardValue(card) {
+  if (['J','Q','K'].includes(card.rank)) return 10;
+  if (card.rank === 'A') return 11;
+  return parseInt(card.rank);
+}
+
+// Navigation
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page-' + page).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('nav-active'));
+  document.getElementById('nav-' + page).classList.add('nav-active');
+}
+
+// Login and Player Management
+
+function normalizeSitePassword(value) {
+  return (value || '').replace(/\s+/g, '').toLowerCase();
+}
+function unlockSite() {
+  const entered = normalizeSitePassword(document.getElementById('site-password').value);
+  const error = document.getElementById('site-password-error');
+  if (entered === normalizeSitePassword('no tell')) {
+    document.getElementById('site-password-screen').classList.add('hidden');
+    document.getElementById('casino-screen').classList.remove('hidden');
+    showPage('home');
+    updateAccountButton();
+  } else {
+    error.textContent = 'Incorrect password.';
+    document.getElementById('site-password').select();
+  }
+}
+function toggleAccountPanel() {
+  if (currentPlayer) {
+    logoutPlayer();
+  } else {
+    document.getElementById('account-panel').classList.toggle('hidden');
+  }
+}
+function signInFromPanel() {
+  document.getElementById('login-name').value = document.getElementById('account-name').value;
+  document.getElementById('login-pin').value = document.getElementById('account-pin').value;
+  loginPlayer();
+}
+function updateAccountButton() {
+  const btn = document.getElementById('account-button');
+  if (btn) btn.textContent = currentPlayer ? 'Logout' : 'Sign In';
+}
+
+async function loginPlayer() {
+  const name = document.getElementById('login-name').value.trim();
+  const pin = document.getElementById('login-pin').value.trim();
+  const errorDiv = document.getElementById('login-error');
+  
+  errorDiv.textContent = '';
+  
+  if (!name) {
+    errorDiv.textContent = 'Please enter your name';
+    return;
+  }
+  
+  if (pin.length !== 4 || isNaN(pin)) {
+    errorDiv.textContent = 'PIN must be 4 digits';
+    return;
+  }
+  
+  // Store player with PIN
+  const playerKey = name + '|' + pin;
+  currentPlayer = playerKey;
+  
+  // Check if Hayden with PIN 1630 for bonus luck
+  if (name === 'Hayden' && pin === '1630') {
+    playerLuck = 5; // 250% more luck - extreme advantage
+  } else {
+    playerLuck = 0;
+  }
+  
+  // If player exists, load their balance
+  if (allPlayers[playerKey]) {
+    balance = allPlayers[playerKey];
+  } else {
+    balance = 1000;
+    allPlayers[playerKey] = 1000;
+    localStorage.setItem("royalFlushPlayers", JSON.stringify(allPlayers));
+    
+  }
+  
+  document.getElementById('player-name').textContent = name;
+  document.getElementById('balance').textContent = '$' + balance.toLocaleString();
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('casino-screen').classList.remove('hidden');
+  document.getElementById('account-panel').classList.add('hidden');
+  updateAccountButton();
+  showPage('home');
+}
+
+function logoutPlayer() {
+  currentPlayer = null;
+  balance = 1000;
+  document.getElementById('login-name').value = '';
+  document.getElementById('login-pin').value = '';
+  document.getElementById('account-name').value = '';
+  document.getElementById('account-pin').value = '';
+  document.getElementById('login-error').textContent = '';
+  document.getElementById('account-error').textContent = '';
+  document.getElementById('account-panel').classList.add('hidden');
+  updateAccountButton();
+  showPage('home');
+}
+
+// POKER
+let pokerDeck, playerHand, dealerHand, communityCards, pokerPot, pokerBet, pokerStage, aiPlayers;
+
+function startPoker() {
+  let pokerBetVal = document.getElementById('poker-bet').value;
+  if (pokerBetVal === 'allin') {
+    pokerBetVal = balance;
+  } else if (pokerBetVal === 'custom') {
+    pokerBetVal = parseInt(document.getElementById('custom-poker-bet').value) || 0;
+    if (pokerBetVal <= 0) { document.getElementById('hand-result').textContent = 'Enter a valid bet amount!'; return; }
+  } else {
+    pokerBetVal = parseInt(pokerBetVal);
+  }
+  pokerBet = pokerBetVal;
+  if (balance < pokerBet) { document.getElementById('hand-result').textContent = 'Not enough funds!'; return; }
+  updateBalance(-pokerBet);
+  pokerPot = pokerBet * 2;
+  document.getElementById('pot-display').textContent = 'Pot: $' + pokerPot;
+  document.getElementById('hand-result').textContent = '';
+
+  pokerDeck = createDeck();
+  playerHand = [pokerDeck.pop(), pokerDeck.pop()];
+  dealerHand = [pokerDeck.pop(), pokerDeck.pop()];
+  communityCards = [];
+  pokerStage = 0;
+
+  aiPlayers = [
+    { name: 'Alice', stack: 500, hand: [pokerDeck.pop(), pokerDeck.pop()], folded: false, pot: pokerBet },
+    { name: 'Bob', stack: 450, hand: [pokerDeck.pop(), pokerDeck.pop()], folded: false, pot: pokerBet },
+    { name: 'Charlie', stack: 600, hand: [pokerDeck.pop(), pokerDeck.pop()], folded: false, pot: pokerBet }
+  ];
+  pokerPot += pokerBet * 3;
+
+  renderAIPlayers();
+  document.getElementById('player-cards').innerHTML = playerHand.map(c => cardHTML(c)).join('');
+  document.getElementById('dealer-cards').innerHTML = dealerHand.map(() => cardHTML(null, true)).join('');
+  document.getElementById('community-cards').innerHTML = '';
+  document.getElementById('bet-controls').classList.add('hidden');
+  document.getElementById('action-controls').classList.remove('hidden');
+}
+
+function renderAIPlayers() {
+  const container = document.getElementById('ai-players');
+  container.innerHTML = aiPlayers.map((ai, idx) => `
+    <div class="text-center text-xs">
+      <p class="text-purple-300/80 font-semibold">${ai.name}</p>
+      <div class="flex gap-1 justify-center my-1">${ai.hand.map(c => cardHTML(null, true)).join('')}</div>
+      <p class="text-purple-200/60 text-xs">Stack: $${ai.stack}</p>
+       ${ai.folded ? '<p class="text-red-400 text-xs  font-bold">FOLDED</p>' : '<p class="text-green-400  text-xs">In</p>'}
+    </div>
+  `).join('');
+}
+
+function dealCommunity() {
+  if (pokerStage === 0) { communityCards.push(pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop()); }
+  else { communityCards.push(pokerDeck.pop()); }
+  pokerStage++;
+  document.getElementById('community-cards').innerHTML = communityCards.map(c => cardHTML(c)).join('');
+  simulateAI();
+}
+
+function simulateAI() {
+  aiPlayers.forEach(ai => {
+    if (ai.folded) return;
+    const handScore = evaluateHand(ai.hand, communityCards);
+    const dealerScore = evaluateHand(dealerHand, communityCards);
+    
+    let action = Math.random();
+    
+    if (handScore > dealerScore + 200) {
+      action = Math.random();
+      if (action < 0.15) {
+        ai.folded = true;
+      } else if (action < 0.4) {
+        ai.pot += pokerBet;
+        ai.stack -= pokerBet;
+        pokerPot += pokerBet;
+      } else {
+        const raiseAmt = Math.floor(Math.random() * 100) + 50;
+        if (ai.stack >= raiseAmt) {
+          ai.pot += raiseAmt;
+          ai.stack -= raiseAmt;
+          pokerPot += raiseAmt;
+        }
+      }
+    }
+    else if (handScore > dealerScore) {
+      if (action < 0.4) {
+        ai.folded = true;
+      } else if (action < 0.7) {
+        ai.pot += pokerBet;
+        ai.stack -= pokerBet;
+        pokerPot += pokerBet;
+      } else {
+        const raiseAmt = Math.floor(Math.random() * 40) + 10;
+        if (ai.stack >= raiseAmt) {
+          ai.pot += raiseAmt;
+          ai.stack -= raiseAmt;
+          pokerPot += raiseAmt;
+        }
+      }
+    }
+    else {
+      if (action < 0.6) {
+        ai.folded = true;
+      } else {
+        ai.pot += pokerBet;
+        ai.stack -= pokerBet;
+        pokerPot += pokerBet;
+      }
+    }
+  });
+  renderAIPlayers();
+}
+
+function pokerCall() {
+  dealCommunity();
+  if (pokerStage >= 3) endPoker();
+}
+
+function pokerRaise() {
+  const raiseInput = document.getElementById('raise-amount');
+  let raise = parseInt(raiseInput.value) || 0;
+  if (raise <= 0) { document.getElementById('hand-result').textContent = 'Enter a raise amount!'; return; }
+  if (raise > balance) { document.getElementById('hand-result').textContent = 'Not enough funds!'; return; }
+  updateBalance(-raise);
+  pokerPot += raise * 2;
+  raiseInput.value = '';
+  document.getElementById('pot-display').textContent = 'Pot: $' + pokerPot;
+  dealCommunity();
+  if (pokerStage >= 3) endPoker();
+}
+
+function pokerFold() {
+  document.getElementById('hand-result').textContent = 'You folded. Dealer wins.';
+  resetPokerControls();
+}
+
+function evaluateHand(hand, community) {
+  const all = [...hand, ...community];
+  const rankCounts = {};
+  all.forEach(c => { rankCounts[c.rank] = (rankCounts[c.rank]||0)+1; });
+  const counts = Object.values(rankCounts).sort((a,b)=>b-a);
+  const suitCounts = {};
+  all.forEach(c => { suitCounts[c.suit] = (suitCounts[c.suit]||0)+1; });
+  const hasFlush = Object.values(suitCounts).some(v => v >= 5);
+  let score = 0;
+  if (counts[0] === 4) score = 7;
+  else if (counts[0] === 3 && counts[1] === 2) score = 6;
+  else if (hasFlush) score = 5;
+  else if (counts[0] === 3) score = 3;
+  else if (counts[0] === 2 && counts[1] === 2) score = 2;
+  else if (counts[0] === 2) score = 1;
+  const highCard = all.reduce((max, c) => Math.max(max, cardValue(c)), 0);
+  let handScore = score * 100 + highCard;
+  // Apply luck boost to player's hand evaluation
+  handScore += playerLuck * 50;
+  return handScore;
+}
+
+function endPoker() {
+  document.getElementById('dealer-cards').innerHTML = dealerHand.map(c => cardHTML(c)).join('');
+  const pScore = evaluateHand(playerHand, communityCards);
+  const dScore = evaluateHand(dealerHand, communityCards);
+  if (pScore > dScore) {
+    const winAmount = pokerPot;
+    updateBalance(winAmount);
+    document.getElementById('hand-result').textContent = ' You win $' + winAmount + '!';
+  } else if (pScore < dScore) {
+    document.getElementById('hand-result').textContent = ' Dealer wins.';
+  } else {
+    const pushAmount = Math.floor(pokerPot / 2);
+    updateBalance(pushAmount);
+    document.getElementById('hand-result').textContent = 'Push! Bet returned.';
+  }
+  resetPokerControls();
+}
+
+function resetPokerControls() {
+  document.getElementById('action-controls').classList.add('hidden');
+  document.getElementById('bet-controls').classList.remove('hidden');
+}
+
+// SLOTS
+const slotSymbols = ['','','','','',''];
+
+function getSlotSymbol() {
+  const rand = Math.random() * 100;
+  const luckBonus = playerLuck * 3; // Luck reduces chances of bad symbols
+  
+  if (rand < 5 - luckBonus) return '';        // Rare cherry
+  else if (rand < 25 - luckBonus) return '';   // 20% chance
+  else if (rand < 45 - luckBonus) return '';   // 20% chance
+  else if (rand < 65 - luckBonus) return '';   // 20% chance
+  else if (rand < 82 - luckBonus) return '';   // 17% chance
+  else return '';                  // 18% chance
+}
+
+function getSpecialSlotSymbol() {
+  const rand = Math.random() * 100;
+  const luckBonus = playerLuck * 1.2;
+  if (rand < 0.35 + luckBonus) return '777';
+  if (rand < 2.0 + luckBonus) return '🍒';
+  if (rand < 7.0 + luckBonus) return '🍋';
+  if (rand < 13.0 + luckBonus) return '⭐';
+  if (rand < 19.0 + luckBonus) return '💎';
+  if (rand < 25.0 + luckBonus) return '🔔';
+  return '🍀';
+}
+function getSlotsSpinResult() {
+  const symbols = [getSpecialSlotSymbol(), getSpecialSlotSymbol(), getSpecialSlotSymbol()];
+  if (Math.random() < 0.35) {
+    const pair = getSpecialSlotSymbol();
+    let third = getSpecialSlotSymbol();
+    let tries = 0;
+    while (third === pair && tries++ < 10) third = getSpecialSlotSymbol();
+    const pairIndexes = [0,1,2].sort(() => Math.random() - 0.5).slice(0, 2);
+    const thirdIndex = [0,1,2].find(i => !pairIndexes.includes(i));
+    symbols[pairIndexes[0]] = pair;
+    symbols[pairIndexes[1]] = pair;
+    symbols[thirdIndex] = third;
+  }
+  return symbols;
+}
+
+function spinSlots() {
+  let slotBetVal = document.getElementById('slot-bet').value;
+  if (slotBetVal === 'allin') {
+    slotBetVal = balance;
+  } else if (slotBetVal === 'custom') {
+    slotBetVal = parseInt(document.getElementById('custom-slot-bet').value) || 0;
+    if (slotBetVal <= 0) { document.getElementById('slot-result').textContent = 'Enter a valid bet amount!'; return; }
+  } else {
+    slotBetVal = parseInt(slotBetVal);
+  }
+  const bet = slotBetVal;
+  if (balance < bet) { document.getElementById('slot-result').textContent = 'Not enough funds!'; return; }
+  updateBalance(-bet);
+  document.getElementById('slot-result').textContent = '';
+  let spins = 0;
+  const interval = setInterval(() => {
+    document.getElementById('slot1').textContent = slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
+    document.getElementById('slot2').textContent = slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
+    document.getElementById('slot3').textContent = slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
+    spins++;
+    if (spins > 15) {
+      clearInterval(interval);
+      const finalSlots = getSlotsSpinResult();
+      const r1 = finalSlots[0];
+      const r2 = finalSlots[1];
+      const r3 = finalSlots[2];
+      document.getElementById('slot1').textContent = r1;
+      document.getElementById('slot2').textContent = r2;
+      document.getElementById('slot3').textContent = r3;
+      
+      if (r1===r2 && r2===r3) {
+        if (r1 === '') {
+          // 777 jackpot - 50x payout
+          updateBalance(bet*50);
+          document.getElementById('slot-result').textContent = ' MEGA JACKPOT 777! +$'+(bet*50);
+        } else if (r1 === '') {
+          // Cherry match - 10x payout
+          updateBalance(bet*10);
+          document.getElementById('slot-result').textContent = ' Cherry Jackpot! +$'+(bet*10);
+        } else {
+          // Regular triple match - 5x payout
+          updateBalance(bet*5);
+          document.getElementById('slot-result').textContent = ' Triple Match! +$'+(bet*5);
+        }
+      }
+      else if (r1===r2 || r2===r3 || r1===r3) { 
+        updateBalance(bet*2); 
+        document.getElementById('slot-result').textContent = ' Match! +$'+(bet*2); 
+      }
+      else { 
+        document.getElementById('slot-result').textContent = 'No match. Try again!'; 
+      }
+    }
+  }, 80);
+}
+
+// BLACKJACK
+let bjDeck, bjPlayer, bjDealer, bjBetAmt, bjDone;
+function startBlackjack() {
+  let bjBetVal = document.getElementById('bj-bet').value;
+  if (bjBetVal === 'allin') {
+    bjBetVal = balance;
+  } else if (bjBetVal === 'custom') {
+    bjBetVal = parseInt(document.getElementById('custom-bj-bet').value) || 0;
+    if (bjBetVal <= 0) { document.getElementById('bj-result').textContent = 'Enter a valid bet amount!'; return; }
+  } else {
+    bjBetVal = parseInt(bjBetVal);
+  }
+  bjBetAmt = bjBetVal;
+  if (balance < bjBetAmt) { document.getElementById('bj-result').textContent = 'Not enough funds!'; return; }
+  updateBalance(-bjBetAmt); bjDone = false;
+  bjDeck = createDeck(); bjPlayer = [bjDeck.pop(), bjDeck.pop()]; bjDealer = [bjDeck.pop(), bjDeck.pop()];
+  document.getElementById('bj-player').innerHTML = bjPlayer.map(c=>cardHTML(c)).join('');
+  document.getElementById('bj-dealer').innerHTML = cardHTML(bjDealer[0]) + cardHTML(null,true);
+  document.getElementById('bj-player-score').textContent = 'Score: '+bjScore(bjPlayer);
+  document.getElementById('bj-dealer-score').textContent = '';
+  document.getElementById('bj-result').textContent = '';
+  document.getElementById('bj-bet-area').classList.add('hidden');
+  document.getElementById('bj-actions').classList.remove('hidden');
+  if (bjScore(bjPlayer)===21) bjStand();
+}
+function bjScore(hand) {
+  let s=0,aces=0;
+  hand.forEach(c=>{let v=cardValue(c);if(c.rank==='A')aces++;s+=v;});
+  while(s>21&&aces>0){s-=10;aces--;}
+  // Apply luck boost to player's blackjack score
+  return s + (playerLuck * 2);
+}
+function bjHit() {
+  if(bjDone)return;
+  bjPlayer.push(bjDeck.pop());
+  document.getElementById('bj-player').innerHTML = bjPlayer.map(c=>cardHTML(c)).join('');
+  document.getElementById('bj-player-score').textContent = 'Score: '+bjScore(bjPlayer);
+  if(bjScore(bjPlayer)>21){bjDone=true;endBJ('Bust! Dealer wins.');}
+}
+function bjStand() {
+  if(bjDone)return; bjDone=true;
+  while(bjScore(bjDealer)<17) bjDealer.push(bjDeck.pop());
+  document.getElementById('bj-dealer').innerHTML = bjDealer.map(c=>cardHTML(c)).join('');
+  document.getElementById('bj-dealer-score').textContent = 'Score: '+bjScore(bjDealer);
+  const ps=bjScore(bjPlayer),ds=bjScore(bjDealer);
+  if(ds>21||ps>ds){updateBalance(bjBetAmt*2);endBJ(' You win! +$'+(bjBetAmt*2));}
+  else if(ps===ds){updateBalance(bjBetAmt);endBJ('Push! Bet returned.');}
+  else endBJ('Dealer wins.');
+}
+function endBJ(msg) {
+  document.getElementById('bj-result').textContent=msg;
+  document.getElementById('bj-actions').classList.add('hidden');
+  document.getElementById('bj-bet-area').classList.remove('hidden');
+}
+
+// MINES
+let minesBet, minesMineCount, minesGrid, minesRevealed, minesGameActive, minesMultiplier;
+
+function startMines() {
+  let minesBetVal = document.getElementById('mines-bet').value;
+  if (minesBetVal === 'allin') {
+    minesBetVal = balance;
+  } else if (minesBetVal === 'custom') {
+    minesBetVal = parseInt(document.getElementById('custom-mines-bet').value) || 0;
+    if (minesBetVal <= 0) { document.getElementById('mines-result').textContent = 'Enter a valid bet amount!'; return; }
+  } else {
+    minesBetVal = parseInt(minesBetVal);
+  }
+  
+  if (balance < minesBetVal) { document.getElementById('mines-result').textContent = 'Not enough funds!'; return; }
+  updateBalance(-minesBetVal);
+  minesBet = minesBetVal;
+  minesMineCount = parseInt(document.getElementById('mines-difficulty').value);
+  minesGameActive = true;
+  minesMultiplier = 1;
+  
+  // Create 25 tiles (5x5)
+  minesGrid = Array(25).fill(false);
+  minesRevealed = Array(25).fill(false);
+  
+  // Plant mines
+  let minesPlanted = 0;
+  while (minesPlanted < minesMineCount) {
+    const idx = Math.floor(Math.random() * 25);
+    if (!minesGrid[idx]) {
+      minesGrid[idx] = true;
+      minesPlanted++;
+    }
+  }
+  
+  document.getElementById('mines-bet-area').classList.add('hidden');
+  document.getElementById('mines-cashout-btn').classList.remove('hidden');
+  document.getElementById('mines-start-btn').classList.add('hidden');
+  document.getElementById('mines-result').textContent = '';
+  renderMinesGrid();
+}
+
+function renderMinesGrid() {
+  const grid = document.getElementById('mines-grid');
+  grid.innerHTML = '';
+  
+  const safeRevealed = minesRevealed.filter((r, i) => r && !minesGrid[i]).length;
+  const totalSafe = 25 - minesMineCount;
+  
+  // Calculate multiplier - lowered to 2x max instead of 5x
+  if (safeRevealed > 0) {
+    minesMultiplier = 1 + (safeRevealed / totalSafe) * 2;
+  }
+  
+  for (let i = 0; i < 25; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'mine-tile mine-hidden';
+    
+    if (minesRevealed[i]) {
+      btn.disabled = true;
+      if (minesGrid[i]) {
+        btn.className = 'mine-tile mine-mine';
+        btn.textContent = '';
+      } else {
+        btn.className = 'mine-tile mine-safe';
+        btn.textContent = '✓';
+      }
+    } else {
+      btn.onclick = () => revealMine(i);
+      btn.textContent = '?';
+    }
+    
+    grid.appendChild(btn);
+  }
+  
+  document.getElementById('safe-count').textContent = safeRevealed;
+  document.getElementById('mine-count').textContent = minesRevealed.filter((r, i) => r && minesGrid[i]).length;
+}
+
+function revealMine(idx) {
+  if (!minesGameActive || minesRevealed[idx]) return;
+  
+  minesRevealed[idx] = true;
+  
+  if (minesGrid[idx]) {
+    // Hit a mine - game over
+    minesGameActive = false;
+    document.getElementById('mines-result').textContent = ' Game Over! You hit a mine.';
+    revealAllMines();
+    resetMinesControls();
+    return;
+  }
+  
+  renderMinesGrid();
+}
+
+function revealAllMines() {
+  minesRevealed = minesRevealed.map((_, i) => true);
+  renderMinesGrid();
+}
+
+function cashOutMines() {
+  if (!minesGameActive) return;
+  
+  const safeRevealed = minesRevealed.filter((r, i) => r && !minesGrid[i]).length;
+  const winnings = Math.floor(minesBet * minesMultiplier);
+  
+  updateBalance(winnings);
+  minesGameActive = false;
+  document.getElementById('mines-result').textContent = ` Cashed out! Won $${winnings} (${minesMultiplier.toFixed(2)}x multiplier)`;
+  resetMinesControls();
+}
+
+function resetMinesControls() {
+  document.getElementById('mines-cashout-btn').classList.add('hidden');
+  document.getElementById('mines-start-btn').classList.remove('hidden');
+  document.getElementById('mines-bet-area').classList.remove('hidden');
+}
+
+// ROULETTE
+let rouletteSpinning = false;
+let rouletteSpinCount = 0;
+
+
+function setRouletteCenter(number) {
+  const center = document.getElementById('wheel-result');
+  const n = Number(number);
+  const redNumbers = new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+  const isRed = redNumbers.has(n);
+  center.style.background = n === 0 ? '#15803d' : (isRed ? '#b91c1c' : '#111827');
+  center.style.borderColor = n === 0 ? '#4ade80' : (isRed ? '#f87171' : '#9ca3af');
+  center.innerHTML = '<p class="text-white font-black text-4xl">' + n + '</p>';
+}
+function spinRoulette() {
+  if (rouletteSpinning) return;
+  
+  let betVal = document.getElementById('roulette-bet').value;
+  if (betVal === 'allin') {
+    betVal = balance;
+  } else if (betVal === 'custom') {
+    betVal = parseInt(document.getElementById('custom-roulette-bet').value) || 0;
+    if (betVal <= 0) { document.getElementById('roulette-result').textContent = 'Enter a valid bet amount!'; return; }
+  } else {
+    betVal = parseInt(betVal);
+  }
+  
+  if (balance < betVal) { document.getElementById('roulette-result').textContent = 'Not enough funds!'; return; }
+  
+  const betType = document.getElementById('roulette-bet-type').value;
+  let chosenNumber = null;
+  if (betType === 'number') {
+    chosenNumber = parseInt(document.getElementById('roulette-number').value);
+    if (isNaN(chosenNumber) || chosenNumber < 0 || chosenNumber > 36) {
+      document.getElementById('roulette-result').textContent = 'Choose a valid number (0-36)!';
+      return;
+    }
+  }
+  
+  rouletteSpinCount++;
+  
+  // Every 50 spins, trigger the rigged wheel bonus
+  if (rouletteSpinCount % 50 === 0) {
+    updateBalance(100);
+    rouletteSpinning = true;
+    document.getElementById('roulette-spin-btn').disabled = true;
+    document.getElementById('roulette-result').textContent = ' LUCKY STRIKE! +$100 bonus!';
+    setTimeout(() => {
+      rouletteSpinning = false;
+      document.getElementById('roulette-spin-btn').disabled = false;
+    }, 2000);
+    return;
+  }
+  
+  updateBalance(-betVal);
+  rouletteSpinning = true;
+  document.getElementById('roulette-spin-btn').disabled = true;
+  document.getElementById('roulette-result').textContent = 'Spinning...';
+  
+  // Spin animation - wheel rotates, number stays fixed
+  let rotation = 0;
+  const spinInterval = setInterval(() => {
+    rotation += 12;
+    document.getElementById('roulette-wheel').style.transform = `rotate(${rotation}deg)`;
+  }, 30);
+  
+  // Spin duration and result
+  setTimeout(() => {
+    clearInterval(spinInterval);
+    const result = Math.floor(Math.random() * 37); // 0-36
+    const isRed = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(result);
+    const isBlack = [2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35].includes(result);
+    const isEven = result > 0 && result % 2 === 0;
+    const isOdd = result > 0 && result % 2 === 1;
+    
+    setRouletteCenter(result);
+    
+    let won = false;
+    let payout = 0;
+    
+    if (betType === 'red' && isRed) { won = true; payout = betVal * 2; }
+    else if (betType === 'black' && isBlack) { won = true; payout = betVal * 2; }
+    else if (betType === 'even' && isEven) { won = true; payout = betVal * 2; }
+    else if (betType === 'odd' && isOdd) { won = true; payout = betVal * 2; }
+    else if (betType === 'number' && result === chosenNumber) { won = true; payout = betVal * 36; }
+    
+    if (won) {
+      updateBalance(payout);
+      document.getElementById('roulette-result').textContent = ` Won $${payout}!`;
+    } else {
+      document.getElementById('roulette-result').textContent = ` Lost. Better luck next spin!`;
+    }
+    
+    rouletteSpinning = false;
+    document.getElementById('roulette-spin-btn').disabled = false;
+  }, 3000);
+}
+
+function spinLucky() {
+  if (luckySpinning) return;
+  
+  luckySpinning = true;
+  document.getElementById('lucky-spin-btn').disabled = true;
+  document.getElementById('lucky-result').textContent = 'Spinning...';
+  
+  // Spin animation
+  let rotation = 0;
+  const spinInterval = setInterval(() => {
+    rotation += 15;
+    document.getElementById('lucky-wheel').style.transform = `rotate(${rotation}deg)`;
+  }, 30);
+  
+  // Determine payout based on probability with luck modifier
+  let rand = Math.random() * 100;
+  
+  // Apply luck modifier - reduces thresholds so better payouts trigger more often
+  const luckBonus = playerLuck * 5; // Each luck level gives 5% boost
+  
+  let payout = 0;
+  let payoutText = '';
+  let displaySymbol = '';
+  
+  if (rand < (50 - luckBonus)) {
+    payout = 1;
+    payoutText = '$1';
+    displaySymbol = '';
+  } else if (rand < (75 - luckBonus)) {
+    payout = 2;
+    payoutText = '$2';
+    displaySymbol = '';
+  } else if (rand < (90 - luckBonus)) {
+    payout = 5;
+    payoutText = '$5';
+    displaySymbol = '';
+  } else if (rand < (97 - luckBonus)) {
+    payout = 10;
+    payoutText = '$10';
+    displaySymbol = '';
+  } else if (rand < (99 - luckBonus)) {
+    payout = 20;
+    payoutText = '$20';
+    displaySymbol = '';
+  } else {
+    payout = 100;
+    payoutText = '$100 JACKPOT!';
+    displaySymbol = '';
+  }
+  
+  // Spin duration and result
+  setTimeout(() => {
+    clearInterval(spinInterval);
+    document.getElementById('lucky-wheel-result').innerHTML = `<p class="text-yellow-300 font-bold text-2xl">${displaySymbol}</p><p class="text-yellow-300 font-bold text-lg">${payoutText}</p>`;
+    
+    updateBalance(payout);
+    document.getElementById('lucky-result').textContent = ` Won $${payout}! (FREE SPIN)`;
+    
+    luckySpinning = false;
+    document.getElementById('lucky-spin-btn').disabled = false;
+  }, 3000);
+}
+
+function showLuckMenu() {
+  document.getElementById('luck-menu').classList.remove('hidden');
+  document.getElementById('luck-level-display').textContent = playerLuck;
+  document.getElementById('luck-message').textContent = '';
+}
+
+function hideLuckMenu() {
+  document.getElementById('luck-menu').classList.add('hidden');
+  document.getElementById('luck-message').textContent = '';
+}
+
+function buyLuckUpgrade() {
+  const cost = 2500;
+  if (balance < cost) {
+    document.getElementById('luck-message').textContent = 'Not enough money! Need $' + cost;
+    return;
+  }
+  updateBalance(-cost);
+  playerLuck += 1;
+  document.getElementById('luck-level-display').textContent = playerLuck;
+  document.getElementById('luck-message').textContent = ' Upgrade bought! Luck +50%';
+  setTimeout(() => {
+    document.getElementById('luck-message').textContent = '';
+  }, 2000);
+}
+
+// Event listeners for custom bet inputs
+document.getElementById('mines-bet').addEventListener('change', function() {
+  const customInput = document.getElementById('custom-mines-bet');
+  if (this.value === 'custom') {
+    customInput.classList.remove('hidden');
+    customInput.focus();
+  } else {
+    customInput.classList.add('hidden');
+    customInput.value = '';
+  }
+});
+
+document.getElementById('poker-bet').addEventListener('change', function() {
+  const customInput = document.getElementById('custom-poker-bet');
+  if (this.value === 'custom') {
+    customInput.classList.remove('hidden');
+    customInput.focus();
+  } else {
+    customInput.classList.add('hidden');
+    customInput.value = '';
+  }
+});
+
+document.getElementById('slot-bet').addEventListener('change', function() {
+  const customInput = document.getElementById('custom-slot-bet');
+  if (this.value === 'custom') {
+    customInput.classList.remove('hidden');
+    customInput.focus();
+  } else {
+    customInput.classList.add('hidden');
+    customInput.value = '';
+  }
+});
+
+document.getElementById('bj-bet').addEventListener('change', function() {
+  const customInput = document.getElementById('custom-bj-bet');
+  if (this.value === 'custom') {
+    customInput.classList.remove('hidden');
+    customInput.focus();
+  } else {
+    customInput.classList.add('hidden');
+    customInput.value = '';
+  }
+});
+
+document.getElementById('roulette-bet-type').addEventListener('change', function() {
+  const numberInputGroup = document.getElementById('number-input-group');
+  numberInputGroup.classList.toggle('hidden', this.value !== 'number');
+});
+  lucide.createIcons();
+</script>
+ </body>
+</html>
