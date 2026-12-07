@@ -1089,7 +1089,7 @@ async function openArcadeRoom(room) {
   document.getElementById('multiplayer-room-code').textContent=room.room_code;
   setMultiplayerStatus('Connecting to '+room.room_name+'…');
 
-  const channel=supabaseClient.channel('rfa-room-'+room.id,{config:{presence:{key:currentProfile.id}}});
+  const channel=supabaseClient.channel('rfa-room-'+room.id,{config:{private:true,presence:{key:currentProfile.id}}});
   arcadeRoomChannel=channel;
   channel
     .on('presence',{event:'sync'},()=>{
