@@ -31,13 +31,13 @@
     .mine-tile:disabled.mine-mine { box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); }
 .dragon-tower { background: radial-gradient(ellipse at center bottom, #2a174d 0%, #120b2a 55%, #060414 100%); position: relative; overflow: hidden; }
     .dragon-tower::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(122, 78, 255, 0.10), transparent 45%, rgba(255, 170, 0, 0.06)); pointer-events: none; }
-    .dragon-scroll-wrap { max-height: 620px; overflow-y: auto; scroll-behavior: smooth; }
-    .dragon-tower-stack { display: flex; flex-direction: column-reverse; gap: 10px; min-height: 420px; }
+    .dragon-scroll-wrap { max-height: 340px; overflow-y: auto; scroll-behavior: smooth; }
+    .dragon-tower-stack { display: flex; flex-direction: column-reverse; gap: 6px; min-height: 260px; }
     .dragon-floor-row { display: grid; grid-template-columns: 70px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; padding: 7px; border-radius: 12px; border: 1px solid rgba(167,139,250,.18); background: linear-gradient(90deg,rgba(88,28,135,.18),rgba(13,9,32,.55)); transition: all .25s ease; }
     .dragon-floor-row.current { border-color: rgba(250,204,21,.65); box-shadow: 0 0 18px rgba(250,204,21,.12); }
     .dragon-floor-label { color:#c4b5fd; font-size:.75rem; font-weight:800; text-align:center; }
-    .dragon-tile { min-height: 54px; border-radius: 12px; border: 2px solid rgba(167,139,250,0.35); background: linear-gradient(145deg,#21164b,#0d0920); color:#c4b5fd; font-weight:800; font-size:1.35rem; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease; }
-    .dragon-tile { min-height: 62px; border-radius: 12px; border: 2px solid rgba(167,139,250,0.35); background: linear-gradient(145deg,#21164b,#0d0920); color:#c4b5fd; font-weight:800; font-size:1.5rem; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease; }
+    .dragon-tile { min-height: 42px; border-radius: 12px; border: 2px solid rgba(167,139,250,0.35); background: linear-gradient(145deg,#21164b,#0d0920); color:#c4b5fd; font-weight:800; font-size:1.35rem; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease; }
+    .dragon-tile { min-height: 42px; border-radius: 12px; border: 2px solid rgba(167,139,250,0.35); background: linear-gradient(145deg,#21164b,#0d0920); color:#c4b5fd; font-weight:800; font-size:1.5rem; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease; }
     .dragon-tile:hover:not(:disabled) { transform: translateY(-3px) scale(1.03); border-color:#facc15; box-shadow:0 8px 24px rgba(0,0,0,.35); }
     .dragon-tile:disabled { cursor:default; }
     .dragon-safe { background: linear-gradient(145deg,#0f766e,#064e3b); border-color:#34d399; color:#a7f3d0; box-shadow:0 0 18px rgba(52,211,153,.22); }
@@ -116,6 +116,9 @@
 #page-mines #mines-grid{background:linear-gradient(145deg,rgba(9,15,22,.7),rgba(6,8,16,.92));border:1px solid rgba(34,197,94,.12);border-radius:18px;padding:12px;box-shadow:inset 0 0 30px rgba(0,0,0,.25),0 14px 32px rgba(0,0,0,.22)}
 #page-mines .mines-tile{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
 #page-mines .mines-tile:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+/* Bigger wheels that still fit the screen */
+#roulette-wheel,#lucky-wheel{width:min(26rem,50vh)!important;height:min(26rem,50vh)!important}
+#wheel-result{width:6rem!important;height:6rem!important}
 /* Dragon Tower */
 #page-dragon #dragon-tower-stack{background:linear-gradient(180deg,rgba(29,16,50,.45),rgba(8,8,17,.72));border:1px solid rgba(168,85,247,.16);border-radius:22px;padding:14px;box-shadow:inset 0 0 35px rgba(0,0,0,.25),0 15px 35px rgba(0,0,0,.24)}
 #page-dragon .dragon-tile{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
@@ -205,7 +208,8 @@
       <p class="text-gray-400 text-lg mb-4 canva-text" id="welcome-text" data-html-import-id="html-import-58" data-template-id="p-45" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 18px;">Welcome to the table. Choose your game and test your  luck.</p>
       <div class="flex justify-center mb-4" data-html-import-id="html-import-59"><button class="bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white px-6 py-2 rounded-lg font-bold text-sm canva-button" onclick="showLuckMenu()" data-html-import-id="html-import-60" data-template-id="button-46" style="background: linear-gradient(0deg, rgb(202, 138, 4), rgb(161, 98, 7)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 14px;"> Luck Upgrades ($2500)</button>
       </div>
-      <div class="flex justify-center mb-4"><button class="btn-gold px-6 py-3 rounded-lg font-black" onclick="showPage('lottery')">🎟️ LOTTERY · $1,000 a ticket</button></div>
+      <button class="fixed left-0 top-1/3 z-20 bg-yellow-700/80 hover:bg-yellow-600 text-white text-lg px-2 py-3 rounded-r-lg" title="Leaderboard" aria-label="Leaderboard" onclick="openLeaderboard()">🏆</button>
+      <div class="flex justify-center mb-4"><button class="btn-gold px-6 py-3 rounded-lg font-black" onclick="showPage('lottery')">🎟️ Go to the Lottery</button></div>
       <div class="hidden max-w-md mx-auto bg-gradient-to-b from-[#2a1a0a] to-[#1f0d00] rounded-xl p-4 border border-yellow-700/50 mb-4 text-left" id="luck-menu" data-html-import-id="html-import-61">
        <h3 class="text-yellow-400 font-bold text-lg text-center mb-3 canva-text" data-html-import-id="html-import-62" data-template-id="h3-47" style="color: rgb(250, 204, 21); font-weight: 700; font-style: normal; font-size: 18px;">Luck Upgrades</h3>
        <p class="text-yellow-300/80 text-sm mb-1 canva-text" data-html-import-id="html-import-63" data-template-id="p-48" style="color: rgba(253, 224, 71, 0.8); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-49" class="canva-text" style="color: rgba(253, 224, 71, 0.8); font-weight: 400; font-style: normal; font-size: 14px;">Current Level:  </canva-inline-text><span class="font-bold text-yellow-300 canva-text" id="luck-level-display" data-html-import-id="html-import-64" data-template-id="span-50" style="color: rgb(253, 224, 71); font-weight: 700; font-style: normal; font-size: 16px;">0</span></p>
@@ -432,7 +436,7 @@
     </div>
    </div><!-- Roulette Page -->
    <div class="p-4 hidden" id="page-roulette" data-html-import-id="html-import-295">
-    <div class="max-w-2xl mx-auto bg-gradient-to-b from-[#2a0a0a] to-[#1f0000] rounded-2xl p-6 border border-red-900/40" data-html-import-id="html-import-296">
+    <div class="max-w-4xl mx-auto bg-gradient-to-b from-[#2a0a0a] to-[#1f0000] rounded-2xl p-6 border border-red-900/40" data-html-import-id="html-import-296">
      <h2 class="text-center text-yellow-400 font-bold text-xl mb-6 canva-text" style="font-family: Playfair Display, serif; color: rgb(250, 204, 21); font-weight: 700; font-style: normal; font-size: 20px;" data-html-import-id="html-import-297" data-template-id="h2-215"> Roulette Wheel</h2>
      <div class="flex flex-col lg:flex-row gap-6" data-html-import-id="html-import-298">
       <!-- Wheel -->
@@ -549,7 +553,7 @@
          <div class="bg-black/20 border border-gray-800 rounded-lg p-4 canva-container" data-html-import-id="html-import-382" data-template-id="div-274" style="background: rgba(0, 0, 0, 0.2);">
           <div class="text-sm text-gray-500 canva-container" data-html-import-id="html-import-383" data-template-id="div-275" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 14px;">Current password / PIN</div>
           <div class="flex items-center gap-2" data-html-import-id="html-import-384">
-           <div class="text-lg font-semibold text-gray-200 canva-container" id="settings-current-pin" data-html-import-id="html-import-385" data-template-id="div-276" style="color: rgb(229, 231, 235); font-weight: 600; font-style: normal; font-size: 18px;">••••</div><button class="text-xs px-2 py-1 rounded border border-yellow-700/50 text-yellow-300 hover:bg-yellow-900/20 canva-button" id="settings-show-current-pin" onclick="toggleCurrentPinVisibility()" type="button" disabled data-html-import-id="html-import-386" data-template-id="button-277" style="color: rgb(253, 224, 71); font-weight: 400; font-style: normal; font-size: 12px;">Show</button>
+           <div class="text-lg font-semibold text-gray-200 canva-container" id="settings-current-pin" data-html-import-id="html-import-385" data-template-id="div-276" style="color: rgb(229, 231, 235); font-weight: 600; font-style: normal; font-size: 18px;">••••</div><button class="text-xs px-2 py-1 rounded border border-yellow-700/50 text-yellow-300 hover:bg-yellow-900/20 canva-button" id="settings-show-current-pin" onclick="toggleCurrentPinVisibility()" type="button" data-html-import-id="html-import-386" data-template-id="button-277" style="color: rgb(253, 224, 71); font-weight: 400; font-style: normal; font-size: 12px;">Show</button>
           </div>
          </div>
          <div data-html-import-id="html-import-387">
@@ -620,6 +624,12 @@
      </div>
     </div>
    </div>
+   <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3" onclick="if(event.target===this)closeLeaderboard()">
+ <div class="bg-[#12122a] border border-yellow-700/50 rounded-2xl p-4 w-full max-w-4xl max-h-[85vh] flex flex-col">
+  <div class="flex justify-between items-center mb-3"><h3 class="text-xl font-black text-yellow-300">🏆 Leaderboard</h3><button class="text-gray-300 text-xl px-2" onclick="closeLeaderboard()" aria-label="Close">✕</button></div>
+  <div class="overflow-auto"><table class="w-full text-sm text-gray-200"><thead class="text-yellow-100/60 text-left"><tr><th>#</th><th>Player</th><th class="text-right">Money</th><th class="text-right">Net</th><th class="text-right">Won</th><th class="text-right">Spent</th><th class="text-right">Biggest win</th><th class="text-right">Games</th><th class="text-right">Tickets</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div>
+  <p id="leaderboard-status" class="text-xs text-gray-400 mt-2">Updates every 5 seconds while open. Net = won − spent. Admin not listed.</p>
+ </div></div>
    <div class="p-4 hidden" id="page-lottery">
     <div class="max-w-3xl mx-auto bg-gradient-to-b from-[#211805] to-[#120d04] rounded-2xl p-6 border border-amber-700/50">
      <h2 class="text-center text-yellow-300 text-2xl font-black mb-2">Community Lottery</h2>
@@ -1271,6 +1281,7 @@ async function createPlayerAccount() {
       setError('Account was created, but no session was returned. In Supabase, turn OFF email confirmations for this username-only login system, then sign in.');
       return;
     }
+    rfaSessionPin=pin;rfaPinShown=false;
     await activateSignedInUser(data.user);
     setError('');
   } catch(err) { setError(err.message || 'Could not create account.'); }
@@ -1337,6 +1348,35 @@ async function adminSetChatTag(){
   const {data,error}=await supabaseClient.rpc('admin_set_chat_tag',{p_username:document.getElementById('admin-tag-user').value,p_tag:document.getElementById('admin-tag-text').value});
   st.textContent=error?error.message:(data.tag?('Tag "'+data.tag+'" set for '+data.username+'.'):('Tag cleared for '+data.username+'.'));
 }
+
+let lbTimer=null;
+const fmtMoney=n=>'$'+Number(n||0).toLocaleString();
+async function loadLeaderboard(){
+  const body=document.getElementById('leaderboard-body'),st=document.getElementById('leaderboard-status');
+  let {data,error}=await supabaseClient.rpc('get_leaderboard');
+  if(error&&/clone|Headers/i.test(error.message||'')){
+    // A browser extension is breaking the library's request; retry with a plain request.
+    try{
+      let token=SUPABASE_PUBLISHABLE_KEY;
+      try{const s=await supabaseClient.auth.getSession();token=s?.data?.session?.access_token||token;}catch(_){}
+      const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_leaderboard',{method:'POST',headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:'{}'});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      data=await res.json();error=null;
+    }catch(e){error=e;}
+  }
+  if(error){st.textContent='Could not load: '+error.message+' (try turning off browser extensions or a VPN for this site)';return;}
+  body.textContent='';
+  if(!data.length){const r=body.insertRow();const c=r.insertCell();c.colSpan=9;c.textContent='No players yet.';return;}
+  data.forEach((p,i)=>{
+    const r=body.insertRow();r.className='border-t border-gray-800';
+    const net=Number(p.won)-Number(p.spent);
+    const cells=[i+1,(p.tag?'['+p.tag+'] ':'')+p.username,fmtMoney(p.balance),(net>=0?'+':'−')+fmtMoney(Math.abs(net)),fmtMoney(p.won),fmtMoney(p.spent),fmtMoney(p.biggest_win),p.games,p.tickets];
+    cells.forEach((v,k)=>{const c=r.insertCell();c.textContent=v;c.className='py-1 '+(k>1?'text-right':'');if(k===3)c.className+=net>=0?' text-green-400':' text-red-400';if(currentPlayer&&p.username===currentPlayer)r.className+=' bg-yellow-900/20';});
+  });
+}
+function openLeaderboard(){document.getElementById('leaderboard-modal').classList.remove('hidden');loadLeaderboard();clearInterval(lbTimer);lbTimer=setInterval(loadLeaderboard,5000);}
+function closeLeaderboard(){document.getElementById('leaderboard-modal').classList.add('hidden');clearInterval(lbTimer);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLeaderboard();});
 function showPage(page) {
   const appWrap = document.querySelector('.app-wrap');
   if (appWrap) appWrap.scrollTop = 0;
@@ -1415,12 +1455,14 @@ async function loginPlayer() {
     const password=await deriveAuthPassword(name,pin);
     const {data,error}=await supabaseClient.auth.signInWithPassword({email:playerAuthEmail(name),password});
     if(error) throw new Error('Sign-in failed. Check your username and PIN, or create a new account if this is your first visit.');
+    rfaSessionPin=pin;rfaPinShown=false;
     await activateSignedInUser(data.user);
   } catch(err) { setError(err.message || 'Sign-in failed.'); }
 }
 
 
 async function logoutPlayer() {
+  rfaSessionPin=null;rfaPinShown=false;
   if (arcadeRoomChannel) { try { await supabaseClient.removeChannel(arcadeRoomChannel); } catch (_) {} }
   arcadeRoomChannel = null; currentArcadeRoom = null; arcadeRoomPresence = {}; arcadeRoomMembers = []; arcadeRoomMessages = [];
   try { await supabaseClient.auth.signOut(); } catch (_) {}
@@ -1443,8 +1485,7 @@ async function logoutPlayer() {
   document.getElementById('admin-tools-section')?.classList.add('hidden');
   updateAccountButton();
   setCloudStatus('Signed out',true);
-  document.getElementById('casino-screen').classList.add('hidden');
-  document.getElementById('login-screen').classList.remove('hidden');
+  const wel=document.getElementById('player-name'); if(wel)wel.textContent='Guest';
   showPage('home');
 }
 
@@ -2185,48 +2226,25 @@ async function spinRoulette() {
     else {document.getElementById('roulette-result').textContent='Choose a supported bet type.';return;}
   }
 
-  rouletteSpinCount++;
-  if(rouletteSpinCount%50===0){
-    rouletteSpinning=true;
-    const btn=document.getElementById('roulette-spin-btn');if(btn)btn.disabled=true;
-    const ok=await updateBalance(100,'roulette_50_spin_bonus');
-    document.getElementById('roulette-result').textContent=ok?'LUCKY STRIKE! +$100 bonus!':'Bonus could not be saved.';
-    setTimeout(()=>{rouletteSpinning=false;if(btn)btn.disabled=false;},2000);
-    return;
-  }
-  if(!(await updateBalance(-bet,'roulette_bet'))){document.getElementById('roulette-result').textContent='Bet could not be saved.';return;}
   rouletteSpinning=true;
-  const btn=document.getElementById('roulette-spin-btn');if(btn)btn.disabled=true;
-  document.getElementById('roulette-result').textContent='Spinning…';
+  const btn=document.getElementById('roulette-spin-btn'),out=document.getElementById('roulette-result');
+  if(btn)btn.disabled=true;
+  out.textContent='Spinning…';
   let rotation=0;
   const spinInterval=setInterval(()=>{rotation+=12;document.getElementById('roulette-wheel').style.transform=`rotate(${rotation}deg)`;},30);
-  setTimeout(async()=>{
-    clearInterval(spinInterval);
-    const result=Math.floor(Math.random()*37);
-    const red=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(result);
-    const black=[2,4,6,8,10,11,13,15,17,20,22,24,26,28,29,31,33,35].includes(result);
-    let won=false;
-    if(type==='straight'||type==='split'||type==='street'||type==='corner'||type==='sixline')won=covered.includes(result);
-    else if(type==='red')won=red;
-    else if(type==='black')won=black;
-    else if(type==='even')won=result!==0&&result%2===0;
-    else if(type==='odd')won=result!==0&&result%2===1;
-    else if(type==='low')won=result>=1&&result<=18;
-    else if(type==='high')won=result>=19&&result<=36;
-    else if(type==='dozen1')won=result>=1&&result<=12;
-    else if(type==='dozen2')won=result>=13&&result<=24;
-    else if(type==='dozen3')won=result>=25&&result<=36;
-    else if(type==='column1')won=result!==0&&result%3===1;
-    else if(type==='column2')won=result!==0&&result%3===2;
-    else if(type==='column3')won=result!==0&&result%3===0;
-    setRouletteCenter(result);
-    if(won){
-      const payout=bet*payoutMultiplier;
-      const ok=await updateBalance(payout,'roulette_win');
-      document.getElementById('roulette-result').textContent=ok?`Won ${payout.toLocaleString()} virtual points (${betLabel})!`:'Win calculated, but cloud save failed.';
-    } else document.getElementById('roulette-result').textContent=`Number ${result}. No win this spin.`;
-    rouletteSpinning=false;if(btn)btn.disabled=false;
-  },3000);
+  const done=()=>{clearInterval(spinInterval);rouletteSpinning=false;if(btn)btn.disabled=false;};
+  let data;
+  try {
+    const [res]=await Promise.all([
+      supabaseClient.rpc('spin_roulette',{p_type:type,p_n1:Number.isFinite(n1)?n1:0,p_n2:Number.isFinite(n2)?n2:0,p_bet:bet,p_request_id:crypto.randomUUID()}),
+      new Promise(r=>setTimeout(r,2500))]);
+    if(res.error)throw res.error;
+    data=res.data;
+  } catch(err) { out.textContent=err.message||'Spin failed. Try again.'; done(); return; }
+  done();
+  setRouletteCenter(data.result);
+  balance=Number(data.balance); currentProfile.balance=balance; renderBalance();
+  out.textContent=data.payout>0?`Number ${data.result}. Won $${Number(data.payout).toLocaleString()} (${betLabel})!`:`Number ${data.result}. No win this spin.`;
 }
 
 async function spinLucky() {
@@ -2416,7 +2434,7 @@ function updateSettingsAccount() {
   if(!nameEl||!pinEl)return;
   if(!currentPlayer){nameEl.textContent='Sign in to view your account';pinEl.textContent='••••';return;}
   nameEl.textContent=currentProfile?.display_name || currentPlayer;
-  pinEl.textContent='PIN protected by Supabase Auth';
+  pinEl.textContent=rfaPinShown&&rfaSessionPin?rfaSessionPin:'••••';
 }
 
   function applyCompactNav(enabled) {
@@ -2456,9 +2474,14 @@ function updateSettingsAccount() {
     saveAccountSetting('blankHotkeyEnabled', blankHotkeyEnabled);
     updateBlankHotkeyLabel();
   }
+let rfaSessionPin=null,rfaPinShown=false;
 function toggleCurrentPinVisibility() {
   const el=document.getElementById('settings-current-pin');
-  if(el)el.textContent='PINs are never stored or displayed.';
+  if(!el)return;
+  if(!currentPlayer){el.textContent='Sign in first';return;}
+  if(!rfaSessionPin){el.textContent='Sign in again to view your PIN (it is never stored).';return;}
+  rfaPinShown=!rfaPinShown;
+  el.textContent=rfaPinShown?rfaSessionPin:'••••';
 }
 
 async function changeAccountPin() {
@@ -2478,7 +2501,7 @@ async function changeAccountPin() {
     if(error)throw error;
     document.getElementById('settings-old-pin').value='';
     document.getElementById('settings-new-pin').value='';
-    msg.textContent='PIN updated securely.';msg.className='text-sm mt-2 min-h-[18px] text-green-400';
+    rfaSessionPin=newPin;rfaPinShown=false;msg.textContent='PIN updated securely.';msg.className='text-sm mt-2 min-h-[18px] text-green-400';
   } catch(err){msg.textContent=err.message||'Could not update PIN.';msg.className='text-sm mt-2 min-h-[18px] text-red-400';}
 }
 
