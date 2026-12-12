@@ -143,7 +143,7 @@
   
   
   
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
 </head>
  <body class="h-full" data-html-import-id="html-import-0" data-template-id="__page-root" style="background: transparent;">
   <div class="app-wrap bg-[#0a0a1a] text-gray-100 canva-container" style="font-family: DM Sans, sans-serif; background: rgb(10, 10, 26); color: rgb(243, 244, 246);" data-html-import-id="html-import-1" data-template-id="div-0"><!-- Login Screen -->
@@ -198,13 +198,14 @@
      </div>
     </header><!-- Nav -->
     <nav class="bg-[#12122a]/80 flex gap-1 px-4 border-b border-gray-800 overflow-x-auto canva-menu" data-html-import-id="html-import-45" data-template-id="nav-34" style="background: rgba(8, 8, 18, 0.92);"><button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition nav-active canva-button" id="nav-home" onclick="showPage('home')" data-html-import-id="html-import-46" data-template-id="button-35" style="background: linear-gradient(0deg, rgba(250, 204, 21, 0.12), rgba(0, 0, 0, 0)); color: rgb(250, 204, 21); font-weight: 600; font-style: normal; font-size: 14px;">Home</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-poker" onclick="showPage('poker')" data-html-import-id="html-import-47" data-template-id="button-36" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;">  Poker</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-slots" onclick="showPage('slots')" data-html-import-id="html-import-48" data-template-id="button-37" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;"> Slots</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-blackjack" onclick="showPage('blackjack')" data-html-import-id="html-import-49" data-template-id="button-38" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;">  Blackjack</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-mines" onclick="showPage('mines')" data-html-import-id="html-import-50" data-template-id="button-39" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;">  Mines</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-crash" onclick="showPage('crash')" data-html-import-id="html-import-51" data-template-id="button-40" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;"> Crash</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-dragon" onclick="showPage('dragon')" data-html-import-id="html-import-52" data-template-id="button-41" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;"> Dragon Tower</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-roulette" onclick="showPage('roulette')" data-html-import-id="html-import-53" data-template-id="button-42" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;">  Roulette</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-lucky" onclick="showPage('lucky')" data-html-import-id="html-import-54" data-template-id="button-43" style="color: rgb(156, 163, 175); font-weight: 600; font-style: normal; font-size: 14px;"> Lucky</button> <button class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition canva-button" id="nav-lottery" onclick="showPage('lottery')">Lottery</button>
-     <button onclick="showPage('multiplayer')" id="nav-multiplayer" class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition">Multiplayer</button></nav><!-- Home Page -->
+     <button onclick="showPage('multiplayer')" id="nav-multiplayer" class="px-4 py-3 text-sm font-semibold text-gray-400 hover:text-yellow-400 transition">Chat</button></nav><!-- Home Page -->
     <div class="p-6 overflow-auto relative" id="page-home" style="height: calc(100% - 120px);" data-html-import-id="html-import-55">
      <div class="fixed bottom-2 left-3 text-gray-500/50 text-xs font-semibold pointer-events-none select-none canva-container" data-html-import-id="html-import-56" data-template-id="div-44" style="color: rgba(107, 114, 128, 0.5); font-weight: 600; font-style: normal; font-size: 12px;">Hayden</div>
      <div class="text-center py-4" data-html-import-id="html-import-57">
       <p class="text-gray-400 text-lg mb-4 canva-text" id="welcome-text" data-html-import-id="html-import-58" data-template-id="p-45" style="color: rgb(156, 163, 175); font-weight: 400; font-style: normal; font-size: 18px;">Welcome to the table. Choose your game and test your  luck.</p>
       <div class="flex justify-center mb-4" data-html-import-id="html-import-59"><button class="bg-gradient-to-r from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white px-6 py-2 rounded-lg font-bold text-sm canva-button" onclick="showLuckMenu()" data-html-import-id="html-import-60" data-template-id="button-46" style="background: linear-gradient(0deg, rgb(202, 138, 4), rgb(161, 98, 7)); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 14px;"> Luck Upgrades ($2500)</button>
       </div>
+      <div class="flex justify-center mb-4"><button class="btn-gold px-6 py-3 rounded-lg font-black" onclick="showPage('lottery')">🎟️ LOTTERY · $1,000 a ticket</button></div>
       <div class="hidden max-w-md mx-auto bg-gradient-to-b from-[#2a1a0a] to-[#1f0d00] rounded-xl p-4 border border-yellow-700/50 mb-4 text-left" id="luck-menu" data-html-import-id="html-import-61">
        <h3 class="text-yellow-400 font-bold text-lg text-center mb-3 canva-text" data-html-import-id="html-import-62" data-template-id="h3-47" style="color: rgb(250, 204, 21); font-weight: 700; font-style: normal; font-size: 18px;">Luck Upgrades</h3>
        <p class="text-yellow-300/80 text-sm mb-1 canva-text" data-html-import-id="html-import-63" data-template-id="p-48" style="color: rgba(253, 224, 71, 0.8); font-size: 14px;"><canva-inline-text data-template-id="canva-inline-text-49" class="canva-text" style="color: rgba(253, 224, 71, 0.8); font-weight: 400; font-style: normal; font-size: 14px;">Current Level:  </canva-inline-text><span class="font-bold text-yellow-300 canva-text" id="luck-level-display" data-html-import-id="html-import-64" data-template-id="span-50" style="color: rgb(253, 224, 71); font-weight: 700; font-style: normal; font-size: 16px;">0</span></p>
@@ -439,7 +440,7 @@
        <div class="absolute text-red-500 text-3xl canva-container" style="top: 50%; left: 0px; transform: translateY(-50%); color: rgb(239, 68, 68); font-weight: 400; font-style: normal; font-size: 30px;" data-html-import-id="html-import-300" data-template-id="div-216">
          ▼
         </div>
-       <div class="relative w-80 h-80 rounded-full border-4 border-yellow-600 shadow-2xl" id="roulette-wheel" style="background:conic-gradient(red 0deg 18deg,black 18deg  36deg,red 36deg 54deg,black 54deg 72deg,red 72deg 90deg,black 90deg  108deg,red 108deg 126deg,black 126deg 144deg,red 144deg 162deg,black  162deg 180deg,red 180deg 198deg,black 198deg 216deg,red 216deg  234deg,black 234deg 252deg,red 252deg 270deg,black 270deg 288deg,red  288deg 306deg,black 306deg 324deg,red 324deg 342deg,black 342deg  360deg)" data-html-import-id="html-import-301">
+       <div class="relative rounded-full border-4 border-yellow-600 shadow-2xl" id="roulette-wheel" style="background:conic-gradient(red 0deg 18deg,black 18deg  36deg,red 36deg 54deg,black 54deg 72deg,red 72deg 90deg,black 90deg  108deg,red 108deg 126deg,black 126deg 144deg,red 144deg 162deg,black  162deg 180deg,red 180deg 198deg,black 198deg 216deg,red 216deg  234deg,black 234deg 252deg,red 252deg 270deg,black 270deg 288deg,red  288deg 306deg,black 306deg 324deg,red 324deg 342deg,black 342deg  360deg)" data-html-import-id="html-import-301">
        </div>
        <div class="absolute text-center bg-black/70 rounded-full w-20 h-20 flex items-center justify-center border-2 border-yellow-400 canva-container" id="wheel-result" style="z-index: 10; background: rgba(0, 0, 0, 0.7);" data-html-import-id="html-import-302" data-template-id="div-217">
         <p class="text-yellow-300 font-bold text-4xl canva-text" data-html-import-id="html-import-303" data-template-id="p-218" style="color: rgb(253, 224, 71); font-weight: 700; font-style: normal; font-size: 36px;">?</p>
@@ -560,6 +561,8 @@
 
        <section id="admin-tools-section" class="hidden mt-8 border-t border-yellow-900/40 pt-6">
         <h3 class="text-xl font-bold text-yellow-300 mb-3">Administrator Tools</h3>
+        <div class="flex gap-2 mb-3"><input id="admin-tag-user" class="flex-1 bg-black/40 text-yellow-300 border border-yellow-700/50 rounded-lg px-3 py-2" placeholder="Username" maxlength="20"><input id="admin-tag-text" class="flex-1 bg-black/40 text-yellow-300 border border-yellow-700/50 rounded-lg px-3 py-2" placeholder="Chat tag (OG, VIP… blank clears)" maxlength="12"><button class="btn-gold px-4 rounded-lg font-bold" onclick="adminSetChatTag()">Set tag</button></div>
+        <p id="admin-tag-status" class="text-xs text-yellow-200/60 mb-3"></p>
         <p class="text-xs text-gray-500 mb-3">Global player management. Changes are checked by Supabase permissions.</p>
         <div class="flex gap-2 mb-3">
          <input id="admin-player-search" class="flex-1 bg-black/40 text-yellow-300 border border-yellow-700/50 rounded-lg px-3 py-2" placeholder="Search username" maxlength="30">
@@ -620,28 +623,34 @@
    <div class="p-4 hidden" id="page-lottery">
     <div class="max-w-3xl mx-auto bg-gradient-to-b from-[#211805] to-[#120d04] rounded-2xl p-6 border border-amber-700/50">
      <h2 class="text-center text-yellow-300 text-2xl font-black mb-2">Community Lottery</h2>
-     <p class="text-center text-amber-100/70 text-sm mb-5">A free virtual-points draw shared across all devices.</p>
+     <p class="text-center text-amber-100/70 text-sm mb-5">$1,000 a ticket, a very small chance to win the shared jackpot.</p>
      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5 text-center">
       <div class="bg-black/30 rounded-xl p-4"><div class="text-xs text-amber-100/60">Current jackpot</div><div id="lottery-prize" class="text-2xl font-black text-yellow-300">$0</div></div>
       <div class="bg-black/30 rounded-xl p-4"><div class="text-xs text-amber-100/60">Win probability</div><div class="text-2xl font-black text-yellow-300">1 in 100,000</div></div>
       <div class="bg-black/30 rounded-xl p-4"><div class="text-xs text-amber-100/60">Last shared update</div><div id="lottery-updated" class="text-lg font-bold text-yellow-200">Connecting…</div></div>
      </div>
      <div class="flex flex-col items-center gap-4 py-3">
-      <div class="relative w-80 h-80 rounded-full border-4 border-yellow-500 shadow-xl flex items-center justify-center" id="lottery-wheel" style="background:conic-gradient(#b45309 0 45deg,#1e3a8a 45deg 90deg,#166534 90deg 135deg,#991b1b 135deg 180deg,#b45309 180deg 225deg,#1e3a8a 225deg 270deg,#166534 270deg 315deg,#991b1b 315deg 360deg);transition:transform 3s cubic-bezier(.12,.78,.12,1)">
+      <div class="relative w-80 h-80 rounded-full border-4 border-yellow-500 shadow-xl flex items-center justify-center" id="lottery-wheel" style="width:min(20rem,42vh);height:min(20rem,42vh);background:conic-gradient(#b45309 0 45deg,#1e3a8a 45deg 90deg,#166534 90deg 135deg,#991b1b 135deg 180deg,#b45309 180deg 225deg,#1e3a8a 225deg 270deg,#166534 270deg 315deg,#991b1b 315deg 360deg);transition:transform 3s cubic-bezier(.12,.78,.12,1)">
        <div class="rounded-full bg-black/80 border-2 border-yellow-300 w-24 h-24 flex items-center justify-center text-yellow-200 font-black text-2xl" id="lottery-wheel-result">?</div>
       </div>
-      <p id="lottery-result" class="text-center text-yellow-200 min-h-6">Sign in to enter the free draw.</p>
-      <button class="btn-gold px-8 py-3 rounded-lg font-black text-lg" id="lottery-spin-btn" onclick="enterLottery()">ENTER FREE DRAW</button>
-      <p class="text-xs text-amber-100/50 text-center max-w-xl">Each account may enter every 10 minutes. The shared jackpot equals twice the tracked net virtual-point house balance. No purchase is required.</p>
+      <p id="lottery-result" class="text-center text-yellow-200 min-h-6">Sign in to buy a ticket.</p>
+      <button class="btn-gold px-8 py-3 rounded-lg font-black text-lg" id="lottery-spin-btn" onclick="enterLottery()">BUY TICKET · $1,000</button>
+      <p class="text-xs text-amber-100/50 text-center max-w-xl">1 in 100,000 per ticket. The jackpot is twice the money the house has won, and resets after a win.</p>
      </div>
     </div>
    </div>
    <div class="hidden p-4 md:p-6" id="page-multiplayer">
     <div class="max-w-6xl mx-auto space-y-5">
      <div class="text-center py-2">
-      <h2 class="text-2xl md:text-3xl font-black text-yellow-300">Multiplayer Arcade</h2>
-      <p class="text-sm text-gray-400 mt-2">Create a private room, invite friends with a code, chat, see who's online, and compare virtual-point balances.</p>
+      <h2 class="text-2xl md:text-3xl font-black text-yellow-300">Chat</h2>
+      <p class="text-sm text-gray-400 mt-2">Public chat for everyone, plus private rooms you can only join with the code.</p>
       <p class="text-xs text-yellow-200/50 mt-1">Your existing games work exactly as before. Multiplayer adds shared rooms and live social features around them.</p>
+     </div>
+     <div class="rfa-mp-card" id="public-chat-card">
+      <h3 class="text-lg text-yellow-300 font-bold mb-2">Public chat</h3>
+      <div id="public-chat-messages" class="rfa-mp-chat mb-3" aria-live="polite"></div>
+      <div class="flex gap-2"><input id="public-chat-input" maxlength="500" class="rfa-mp-input" placeholder="Sign in to chat…" onkeydown="if(event.key==='Enter')sendPublicChat()"><button class="btn-gold px-4 rounded-lg font-bold" id="public-chat-send" onclick="sendPublicChat()">Send</button></div>
+      <p id="public-chat-status" class="text-xs text-yellow-200/60 mt-1 min-h-4"></p>
      </div>
      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="multiplayer-lobby-controls">
       <div class="rfa-mp-card">
@@ -905,7 +914,7 @@ async function initializeRoyalFlushCloud() {
     if (data.session?.user) await activateSignedInUser(data.session.user);
     else { balance=0; renderBalance(); setCloudStatus('Signed out', true); }
     refreshLottery();
-    setInterval(refreshLottery, 10000);
+    setInterval(()=>{if(!document.hidden)refreshLottery();}, 3000);
     window.addEventListener('focus', () => { refreshProfile(false).catch(()=>{}); refreshLottery(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshProfile(false).catch(()=>{}); refreshLottery(); } });
   } catch (error) {
@@ -992,12 +1001,12 @@ async function enterLottery() {
   const button=document.getElementById('lottery-spin-btn');
   if (!currentProfile) { if(resultEl)resultEl.textContent='Sign in first to enter.'; return; }
   lotteryBusy=true; if(button)button.disabled=true;
-  if(resultEl)resultEl.textContent='Spinning the shared free-entry wheel…';
+  if(resultEl)resultEl.textContent='Spinning…';
   const wheel=document.getElementById('lottery-wheel');
   if(wheel) wheel.style.transform='rotate('+(1440+Math.floor(Math.random()*720))+'deg)';
   let data=null;
   try {
-    const call=supabaseClient.rpc('enter_free_lottery');    const timer=new Promise(resolve=>setTimeout(resolve,3000));
+    const call=supabaseClient.rpc('buy_lottery_ticket');    const timer=new Promise(resolve=>setTimeout(resolve,3000));
     const [response]=await Promise.all([call,timer]);
     const {data:result,error}=response;
     if (error) throw new Error(error.message || 'Lottery entry could not be saved.');
@@ -1008,11 +1017,11 @@ async function enterLottery() {
       if(currentProfile)currentProfile.balance=balance;
       renderBalance();
     } else {
-      if(resultEl)resultEl.textContent='No win this time. Your free entry has been recorded.';
+      if(resultEl)resultEl.textContent='No win this time. $1,000 ticket bought.';
     }
     if(data?.next_entry_at) lotteryNextEntryAt=new Date(data.next_entry_at);
   } catch(error) {
-    if(resultEl)resultEl.textContent='Lottery entry could not be confirmed: '+(error.message||'Check your connection before trying again.');
+    if(resultEl)resultEl.textContent='Ticket failed: '+(error.message||'Check your connection before trying again.');
   } finally {
     try { await refreshLottery(); } catch(_) {}
     lotteryBusy=false;
@@ -1291,6 +1300,43 @@ function cardValue(card) {
 
 // Navigation
 
+
+let publicChatTimer=null,publicChatLast=0;
+async function loadPublicChat(){
+  const host=document.getElementById('public-chat-messages'),input=document.getElementById('public-chat-input');
+  if(!host||!supabaseClient)return;
+  if(input)input.placeholder=currentProfile?'Write a message…':'Sign in to chat…';
+  const {data,error}=await supabaseClient.from('public_chat_messages').select('username,message,tag,created_at').order('created_at',{ascending:false}).limit(50);
+  if(error)return;
+  const stick=host.scrollTop+host.clientHeight>=host.scrollHeight-30;
+  host.textContent='';
+  data.reverse().forEach(m=>{
+    const row=document.createElement('div');row.className='text-sm mb-1';
+    if(m.tag){const t=document.createElement('span');t.textContent='['+m.tag+'] ';t.className='text-yellow-400 font-bold';row.appendChild(t);}
+    const n=document.createElement('span');n.textContent=m.username+': ';n.className='text-green-300 font-semibold';
+    const x=document.createElement('span');x.textContent=m.message;x.className='text-gray-200';
+    row.append(n,x);host.appendChild(row);
+  });
+  if(stick)host.scrollTop=host.scrollHeight;
+}
+function startPublicChatPolling(){
+  loadPublicChat();clearInterval(publicChatTimer);
+  publicChatTimer=setInterval(()=>{const p=document.getElementById('page-multiplayer');if(p&&!p.classList.contains('hidden')&&!document.hidden)loadPublicChat();},3000);
+}
+async function sendPublicChat(){
+  const input=document.getElementById('public-chat-input'),st=document.getElementById('public-chat-status'),btn=document.getElementById('public-chat-send');
+  if(!currentProfile){st.textContent='Sign in to chat.';return;}
+  const text=input.value.trim();if(!text||btn.disabled)return;
+  btn.disabled=true;st.textContent='';
+  const {error}=await supabaseClient.rpc('post_public_chat_message',{p_message:text});
+  if(error)st.textContent=error.message;else{input.value='';await loadPublicChat();const h=document.getElementById('public-chat-messages');h.scrollTop=h.scrollHeight;}
+  btn.disabled=false;
+}
+async function adminSetChatTag(){
+  const st=document.getElementById('admin-tag-status');
+  const {data,error}=await supabaseClient.rpc('admin_set_chat_tag',{p_username:document.getElementById('admin-tag-user').value,p_tag:document.getElementById('admin-tag-text').value});
+  st.textContent=error?error.message:(data.tag?('Tag "'+data.tag+'" set for '+data.username+'.'):('Tag cleared for '+data.username+'.'));
+}
 function showPage(page) {
   const appWrap = document.querySelector('.app-wrap');
   if (appWrap) appWrap.scrollTop = 0;
@@ -1303,6 +1349,7 @@ function showPage(page) {
   const adminPanel=document.getElementById('admin-tools-section');
   if(adminPanel)adminPanel.classList.toggle('hidden',window.__rfaIsAdmin!==true);
   if (currentArcadeRoom && arcadeRoomChannel) updateArcadeRoomPresence(page);
+  if (page === 'multiplayer') startPublicChatPolling();
   if (page === 'multiplayer' && currentProfile) loadMyArcadeRooms().catch(() => {});
   if (page === 'settings') {
     loadAccountSettings();
@@ -1658,48 +1705,26 @@ async function spinSlots() {
   if(!Number.isFinite(bet)||bet<=0){document.getElementById('slot-result').textContent='Enter a valid bet amount!';return;}
   if(balance<bet){document.getElementById('slot-result').textContent='Not enough virtual points!';return;}
   slotsSpinning=true;
-  const btn=document.getElementById('slots-spin-btn');
+  const btn=document.getElementById('slots-spin-btn'), out=document.getElementById('slot-result');
   if(btn)btn.disabled=true;
-  document.getElementById('slot-result').textContent='Saving bet…';
-  if(!(await updateBalance(-bet,'slots_bet'))){slotsSpinning=false;if(btn)btn.disabled=false;return;}
-  document.getElementById('slot-result').textContent='';
+  out.textContent='Spinning…';
+  const done=()=>{slotsSpinning=false;if(btn)btn.disabled=false;};
+  let data;
+  try {
+    const res=await supabaseClient.rpc('spin_slots',{p_bet:bet,p_request_id:crypto.randomUUID()});
+    if(res.error) throw res.error;
+    data=res.data;
+  } catch(err) { out.textContent=err.message||'Spin failed. Try again.'; done(); return; }
+  const reels=['slot1','slot2','slot3'].map(id=>document.getElementById(id));
   let spins=0;
-  const interval=setInterval(async()=>{
-    document.getElementById('slot1').textContent=slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
-    document.getElementById('slot2').textContent=slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
-    document.getElementById('slot3').textContent=slotSymbols[Math.floor(Math.random()*slotSymbols.length)];
-    spins++;
-    if(spins>15){
+  const interval=setInterval(()=>{
+    reels.forEach(r=>r.textContent=slotSymbols[Math.floor(Math.random()*slotSymbols.length)]);
+    if(++spins>15){
       clearInterval(interval);
-      let finalSlots=getSlotsSpinResult();
-      let [r1,r2,r3]=finalSlots;
-      const wouldWin=(r1===r2&&r2===r3)||(r1===r2||r2===r3||r1===r3);
-      // Reduce the original chance of any winning combination by 40%, without changing payout values.
-      if(wouldWin && Math.random()<0.40){
-        const vals=[];
-        while(vals.length<3){
-          const sym=getSpecialSlotSymbol();
-          if(!vals.includes(sym))vals.push(sym);
-        }
-        finalSlots=vals; [r1,r2,r3]=finalSlots;
-      }
-      document.getElementById('slot1').textContent=r1;
-      document.getElementById('slot2').textContent=r2;
-      document.getElementById('slot3').textContent=r3;
-      let payout=0, message='No match. Try again!';
-      if(r1===r2&&r2===r3){
-        if(r1==='777'){payout=bet*50;message='MEGA JACKPOT 777! +$'+payout.toLocaleString();}
-        else if(r1==='🍒'){payout=bet*10;message='Cherry Jackpot! +$'+payout.toLocaleString();}
-        else {payout=bet*5;message='Triple Match! +$'+payout.toLocaleString();}
-      } else if(r1===r2||r2===r3||r1===r3) {
-        payout=bet*2; message='Match! +$'+payout.toLocaleString();
-      }
-      if(payout>0){
-        const saved=await updateBalance(payout,'slots_win');
-        document.getElementById('slot-result').textContent=saved?message:'Win calculated, but cloud save failed. Check the sync indicator.';
-      } else document.getElementById('slot-result').textContent=message;
-      slotsSpinning=false;
-      if(btn)btn.disabled=false;
+      reels.forEach((r,i)=>r.textContent=data.symbols[i]);
+      balance=Number(data.balance); currentProfile.balance=balance; renderBalance();
+      out.textContent=data.payout>0?'You win! +$'+Number(data.payout).toLocaleString():'No match. Try again!';
+      done();
     }
   },80);
 }
